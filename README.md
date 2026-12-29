@@ -4,13 +4,12 @@ Visor web estático **100% libre de anuncios** para **MenúYa: Crea tu Carta QR*
 
 ## Características
 - **Autocontenido:** un único archivo `index.html` (HTML5 + CSS3 + JS Vanilla + Firebase JS SDK v10 por CDN).
-- **URLs por negocio y mesa:**
-  - Carta general: `https://giorey.github.io/MenuYaWeb/?id={businessSlug}`
-  - Carta con número de mesa: `https://giorey.github.io/MenuYaWeb/?id={businessSlug}&mesa={numero}`
-  - Demostración interactiva: `https://giorey.github.io/MenuYaWeb/?demo=1&mesa=4`
-- **Plantillas dinámicas:** `ELEGANT`, `CLEAN` e `INFORMAL` con color de acento personalizable y cálculo automático de contraste.
-- **Tiempo real sin agotados:** filtra automáticamente platillos con `isAvailable === false`.
-- **Carrito flotante + WhatsApp:** notas por platillo, modalidades de pedido (`En mesa`, `Para llevar`, `A domicilio`) y botón directo hacia `https://wa.me/{whatsappNumber}?text=...`.
+- **Vista Single del Producto + Ingredientes:** al tocar cualquier tarjeta se abre la ficha completa con fotografía grande, lista de ingredientes, cantidad y notas para cocina.
+- **Zoom en Imágenes:** lightbox fullscreen con controles `+`/`−`/`1:1`, doble toque y gesto *pinch-to-zoom* táctil en fotos de platillos y logotipo.
+- **Personalización de Colores y Estilo:** selector interactivo (`🎨 Colores`) con paleta libre y plantillas `Limpio`, `Elegante` e `Informal`.
+- **Detección Automática de Modalidad:** identifica automáticamente si es **En mesa** (`?mesa=N`), **En sucursal** o **A domicilio** (`?modo=domicilio`).
+- **Ubicación GPS en Pedidos a Domicilio:** solicita la ubicación del cliente (`Geolocation API`) y adjunta el enlace directo de **Google Maps** en el ticket de WhatsApp.
+- **Carrito Flotante Completo:** opción para **vaciar el carrito por completo**, notas por platillo y envío directo a `https://wa.me/{whatsappNumber}?text=...`.
 
 ## Publicar en GitHub Pages
 1. Entra a **Settings → Pages** en este repositorio (`GioRey/MenuYaWeb`).

@@ -35,6 +35,7 @@
       --shadow-float: 0 10px 28px rgba(15, 23, 42, 0.18);
       --whatsapp: #25d366;
       --whatsapp-dark: #1da851;
+      --danger: #dc2626;
     }
 
     body[data-theme="ELEGANT"] {
@@ -83,9 +84,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
@@ -102,7 +101,7 @@
       margin: 0 auto;
     }
 
-    /* Demo banner (solo visible en modo demostración) */
+    /* Demo banner */
     .demo-banner {
       background: #fef3c7;
       color: #78350f;
@@ -115,33 +114,16 @@
       gap: 8px;
       border-bottom: 1px solid #fde68a;
     }
-    .demo-theme-switcher {
-      display: flex;
-      gap: 6px;
-    }
-    .demo-theme-btn {
-      border: 1px solid #d97706;
-      background: #ffffff;
-      color: #92400e;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .demo-theme-btn.active {
-      background: #92400e;
-      color: #ffffff;
-    }
 
     /* Header de marca */
     .brand-header {
-      padding: 24px 16px 16px;
+      padding: 20px 16px 14px;
+      position: relative;
     }
 
     body[data-theme="ELEGANT"] .brand-header {
       text-align: center;
-      padding-top: 30px;
+      padding-top: 28px;
     }
 
     body[data-theme="INFORMAL"] .brand-header {
@@ -152,6 +134,7 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      position: relative;
     }
 
     body[data-theme="ELEGANT"] .brand-card {
@@ -171,7 +154,6 @@
       width: 64px;
       height: 64px;
       border-radius: 50%;
-      object-fit: cover;
       flex-shrink: 0;
       background: var(--accent-soft);
       border: 2px solid var(--border);
@@ -181,6 +163,7 @@
       font-weight: 700;
       color: var(--accent);
       overflow: hidden;
+      cursor: pointer;
     }
 
     body[data-theme="INFORMAL"] .brand-logo {
@@ -231,7 +214,6 @@
       color: var(--on-accent);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.03em;
     }
 
     body[data-theme="INFORMAL"] .mesa-pill {
@@ -249,6 +231,106 @@
     body[data-theme="INFORMAL"] .modes-subtitle {
       color: var(--on-accent);
       opacity: 0.9;
+    }
+
+    .customize-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    body[data-theme="ELEGANT"] .customize-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+
+    body[data-theme="INFORMAL"] .customize-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: var(--on-accent);
+    }
+
+    /* Panel personalizador de colores */
+    .customizer-panel {
+      margin: 12px 16px 0;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .customizer-panel.open {
+      display: flex;
+    }
+
+    .customizer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+    }
+
+    .color-swatch.active {
+      border-color: var(--text-primary);
+      transform: scale(1.1);
+    }
+
+    .color-input-native {
+      width: 34px;
+      height: 30px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .mini-chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
     }
 
     /* Barra sticky de búsqueda y categorías */
@@ -276,12 +358,9 @@
       font-family: var(--font-body);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s ease;
     }
 
-    .search-input:focus {
-      border-color: var(--accent);
-    }
+    .search-input:focus { border-color: var(--accent); }
 
     .search-icon {
       position: absolute;
@@ -301,9 +380,7 @@
       padding-bottom: 2px;
     }
 
-    .category-pills::-webkit-scrollbar {
-      display: none;
-    }
+    .category-pills::-webkit-scrollbar { display: none; }
 
     .cat-pill {
       flex-shrink: 0;
@@ -316,7 +393,6 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
     }
 
     .cat-pill.active {
@@ -333,9 +409,7 @@
       gap: 26px;
     }
 
-    .category-section {
-      scroll-margin-top: 122px;
-    }
+    .category-section { scroll-margin-top: 122px; }
 
     .category-heading {
       display: flex;
@@ -388,7 +462,12 @@
       gap: 12px;
       padding: 14px;
       align-items: center;
+      cursor: pointer;
       transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .dish-card:hover {
+      border-color: var(--accent);
     }
 
     body[data-theme="ELEGANT"] .dish-card {
@@ -404,8 +483,8 @@
     }
 
     .dish-media {
-      width: 84px;
-      height: 84px;
+      width: 86px;
+      height: 86px;
       border-radius: 12px;
       overflow: hidden;
       flex-shrink: 0;
@@ -416,15 +495,15 @@
     }
 
     body[data-theme="ELEGANT"] .dish-media {
-      width: 72px;
-      height: 72px;
+      width: 76px;
+      height: 76px;
       border-radius: 10px;
       border: 1px solid var(--border);
     }
 
     body[data-theme="INFORMAL"] .dish-media {
       width: 100%;
-      height: 168px;
+      height: 172px;
       border-radius: 0;
     }
 
@@ -433,6 +512,22 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .zoom-hint-badge {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.56);
+      color: #ffffff;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      cursor: zoom-in;
     }
 
     .dish-media-placeholder {
@@ -445,12 +540,10 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
-    body[data-theme="INFORMAL"] .dish-body {
-      padding: 14px;
-    }
+    body[data-theme="INFORMAL"] .dish-body { padding: 14px; }
 
     .dish-tags {
       display: flex;
@@ -465,7 +558,6 @@
       border-radius: 999px;
       background: var(--badge-bg);
       color: var(--badge-text);
-      letter-spacing: 0.02em;
     }
 
     body[data-theme="INFORMAL"] .dish-tag {
@@ -487,6 +579,12 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+
+    .dish-ingredients-hint {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .dish-footer {
@@ -517,12 +615,9 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: opacity 0.15s ease, transform 0.1s ease;
     }
 
-    .add-btn:active {
-      transform: scale(0.96);
-    }
+    .add-btn:active { transform: scale(0.96); }
 
     .stepper {
       display: inline-flex;
@@ -603,21 +698,14 @@
       font-weight: 800;
     }
 
-    .cart-bar-title {
-      font-size: 15px;
-      font-weight: 700;
-    }
+    .cart-bar-title { font-size: 15px; font-weight: 700; }
+    .cart-bar-total { font-size: 16px; font-weight: 800; }
 
-    .cart-bar-total {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    /* Bottom Sheet del carrito */
+    /* Bottom Sheets (Carrito + Vista Single del Producto) */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.56);
+      background: rgba(0, 0, 0, 0.58);
       z-index: 40;
       display: none;
       align-items: flex-end;
@@ -625,14 +713,12 @@
       backdrop-filter: blur(2px);
     }
 
-    .sheet-backdrop.open {
-      display: flex;
-    }
+    .sheet-backdrop.open { display: flex; }
 
     .cart-sheet {
       width: 100%;
       max-width: 680px;
-      max-height: 88dvh;
+      max-height: 90dvh;
       background: var(--surface-elevated);
       color: var(--text-primary);
       border-radius: 24px 24px 0 0;
@@ -654,11 +740,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
 
     .sheet-header h3 {
       font-family: var(--font-title);
       font-size: 19px;
+      flex: 1;
+    }
+
+    .sheet-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .clear-cart-btn {
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      background: rgba(220, 38, 38, 0.08);
+      color: var(--danger);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .sheet-close-btn {
@@ -680,6 +785,125 @@
       gap: 16px;
     }
 
+    /* Vista Single del producto */
+    .product-hero-wrap {
+      width: 100%;
+      height: 230px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--accent-soft);
+      position: relative;
+      display: grid;
+      place-items: center;
+      cursor: zoom-in;
+    }
+
+    .product-hero-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-zoom-pill {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: zoom-in;
+    }
+
+    .ingredients-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ingredient-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Lightbox de Zoom en imágenes */
+    .zoom-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+    }
+
+    .zoom-backdrop.open { display: flex; }
+
+    .zoom-topbar {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      gap: 12px;
+    }
+
+    .zoom-stage {
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      touch-action: none;
+    }
+
+    .zoom-stage img {
+      max-width: 94vw;
+      max-height: 74dvh;
+      border-radius: 12px;
+      object-fit: contain;
+      transform-origin: center center;
+      transition: transform 0.14s ease-out;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .zoom-ctrl-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.4);
+      color: #ffffff;
+      border-radius: 999px;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Carrito y Ubicación */
     .cart-item-row {
       padding: 12px;
       border-radius: 14px;
@@ -697,16 +921,8 @@
       gap: 10px;
     }
 
-    .cart-item-name {
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .cart-item-subtotal {
-      font-weight: 800;
-      font-size: 14px;
-      color: var(--accent);
-    }
+    .cart-item-name { font-weight: 700; font-size: 14px; }
+    .cart-item-subtotal { font-weight: 800; font-size: 14px; color: var(--accent); }
 
     .note-input,
     .field-input {
@@ -722,15 +938,19 @@
     }
 
     .note-input:focus,
-    .field-input:focus {
-      border-color: var(--accent);
-    }
+    .field-input:focus { border-color: var(--accent); }
 
     .mode-section-label {
       font-size: 13px;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: block;
+    }
+
+    .auto-mode-hint {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
     }
 
     .mode-pills {
@@ -754,6 +974,45 @@
       background: var(--accent);
       border-color: var(--accent);
       color: var(--on-accent);
+    }
+
+    .gps-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .gps-btn {
+      width: 100%;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .gps-status-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(27, 94, 32, 0.12);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
     }
 
     .sheet-footer {
@@ -789,17 +1048,32 @@
       justify-content: center;
       gap: 8px;
       box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
-      transition: background 0.15s ease;
     }
 
-    .whatsapp-btn:hover {
-      background: var(--whatsapp-dark);
+    .whatsapp-btn:hover { background: var(--whatsapp-dark); color: #ffffff; }
+    .whatsapp-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Toast discreto */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(20px);
+      background: #18181b;
       color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    .whatsapp-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     /* Estados de carga / vacío / error */
@@ -821,9 +1095,7 @@
       animation: spin 0.8s linear infinite;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .muted-footer {
       text-align: center;
@@ -837,11 +1109,7 @@
 <body data-theme="CLEAN">
   <div id="demoBanner" class="demo-banner" style="display: none;">
     <span>Vista interactiva de demostración</span>
-    <div class="demo-theme-switcher" role="group" aria-label="Cambiar plantilla de prueba">
-      <button type="button" class="demo-theme-btn" data-demo-theme="CLEAN">Limpio</button>
-      <button type="button" class="demo-theme-btn" data-demo-theme="ELEGANT">Elegante</button>
-      <button type="button" class="demo-theme-btn" data-demo-theme="INFORMAL">Informal</button>
-    </div>
+    <span style="font-weight: 700;">Usa el botón 🎨 para probar colores y plantillas</span>
   </div>
 
   <main class="app-shell">
@@ -863,12 +1131,27 @@
     </button>
   </div>
 
-  <!-- Modal Bottom Sheet del carrito + WhatsApp -->
+  <!-- Vista Single del Producto + Ingredientes -->
+  <div id="productBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="productSheetTitle">
+    <div class="cart-sheet">
+      <div class="sheet-header">
+        <h3 id="productSheetTitle">Detalle del platillo</h3>
+        <button id="closeProductBtn" type="button" class="sheet-close-btn" aria-label="Cerrar detalle">&times;</button>
+      </div>
+      <div id="productSheetBody" class="sheet-body"></div>
+      <div id="productSheetFooter" class="sheet-footer"></div>
+    </div>
+  </div>
+
+  <!-- Modal Bottom Sheet del carrito + Ubicación GPS + WhatsApp -->
   <div id="cartBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="cartSheetTitle">
     <div class="cart-sheet">
       <div class="sheet-header">
         <h3 id="cartSheetTitle">Tu pedido</h3>
-        <button id="closeCartBtn" type="button" class="sheet-close-btn" aria-label="Cerrar carrito">&times;</button>
+        <div class="sheet-header-actions">
+          <button id="clearCartBtn" type="button" class="clear-cart-btn">🗑️ Vaciar</button>
+          <button id="closeCartBtn" type="button" class="sheet-close-btn" aria-label="Cerrar carrito">&times;</button>
+        </div>
       </div>
       <div id="cartSheetBody" class="sheet-body"></div>
       <div class="sheet-footer">
@@ -884,6 +1167,25 @@
     </div>
   </div>
 
+  <!-- Lightbox de Zoom para imágenes del menú -->
+  <div id="zoomBackdrop" class="zoom-backdrop" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <div class="zoom-topbar">
+      <span id="zoomCaption" style="font-weight: 700; font-size: 15px;">Vista ampliada</span>
+      <button id="closeZoomBtn" type="button" class="zoom-ctrl-btn" aria-label="Cerrar zoom">&times;</button>
+    </div>
+    <div id="zoomStage" class="zoom-stage">
+      <img id="zoomImage" src="" alt="Imagen ampliada del platillo" />
+    </div>
+    <div class="zoom-controls">
+      <button id="zoomOutBtn" type="button" class="zoom-ctrl-btn" aria-label="Alejar">−</button>
+      <span id="zoomPercent" style="color: #ffffff; font-size: 13px; font-weight: 700; min-width: 48px; text-align: center;">100%</span>
+      <button id="zoomInBtn" type="button" class="zoom-ctrl-btn" aria-label="Acercar">+</button>
+      <button id="zoomResetBtn" type="button" class="zoom-ctrl-btn">1:1</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
@@ -896,7 +1198,6 @@
 
     /**
      * Configuración pública de tu Web App de Firebase (Plan Spark $0).
-     * Reemplaza los valores con los de tu consola de Firebase > Configuración del proyecto > Tus apps (Web).
      */
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCwER0Fdwl51tjDrP6idGzmRyDZgFfzWbE",
@@ -908,10 +1209,10 @@
     /* === MENUYA_PURE_LOGIC_START === */
 
     /**
-     * Extrae los parámetros `id`, `mesa`, `tema` y `demo` desde una cadena de consulta URL.
+     * Extrae los parámetros `id`, `mesa`, `tema`, `modo` y `demo` desde una cadena de consulta URL.
      *
      * @param {string} search Cadena `window.location.search` (ej. `"?id=taqueria-sol&mesa=4"`).
-     * @returns {{ businessId: string, tableNumber: string, themeOverride: string, isDemo: boolean }}
+     * @returns {{ businessId: string, tableNumber: string, themeOverride: string, modeOverride: string, isDemo: boolean }}
      */
     function parseMenuQueryParams(search) {
       const params = new URLSearchParams(search || "");
@@ -919,8 +1220,80 @@
       const rawMesa = (params.get("mesa") || "").trim();
       const tableNumber = /^[0-9A-Za-z-]+$/.test(rawMesa) ? rawMesa : "";
       const themeOverride = (params.get("tema") || "").trim().toUpperCase();
+      const rawModo = (params.get("modo") || "").trim().toLowerCase();
+      const modeMap = {
+        mesa: "LOCAL",
+        local: "LOCAL",
+        sucursal: "PICKUP",
+        pickup: "PICKUP",
+        llevar: "PICKUP",
+        domicilio: "DELIVERY",
+        delivery: "DELIVERY"
+      };
+      const modeOverride = modeMap[rawModo] || "";
       const isDemo = params.get("demo") === "1" || businessId.toLowerCase() === "demo";
-      return { businessId, tableNumber, themeOverride, isDemo };
+      return { businessId, tableNumber, themeOverride, modeOverride, isDemo };
+    }
+
+    /**
+     * Detecta automáticamente la modalidad de entrega inicial (`LOCAL`, `PICKUP` o `DELIVERY`)
+     * a partir de los parámetros del QR/URL y las modalidades habilitadas por el negocio.
+     *
+     * @param {{ tableNumber?: string, modeOverride?: string, enabledModes?: string[] }} options Contexto actual.
+     * @returns {{ mode: string, reason: string }} Modalidad seleccionada y explicación legible.
+     */
+    function detectInitialDeliveryMode({ tableNumber = "", modeOverride = "", enabledModes = [] } = {}) {
+      const modes = Array.isArray(enabledModes) && enabledModes.length > 0
+        ? enabledModes
+        : ["LOCAL", "PICKUP"];
+
+      if (modeOverride && modes.includes(modeOverride)) {
+        return {
+          mode: modeOverride,
+          reason: `Detectado automáticamente por enlace: ${getDeliveryModeLabel(modeOverride)}`
+        };
+      }
+
+      if (String(tableNumber || "").trim() && modes.includes("LOCAL")) {
+        return {
+          mode: "LOCAL",
+          reason: `Detectado automáticamente por QR: Mesa #${String(tableNumber).trim()}`
+        };
+      }
+
+      if (!String(tableNumber || "").trim() && modes.includes("PICKUP")) {
+        return {
+          mode: "PICKUP",
+          reason: "Detectado automáticamente: Recoger en sucursal (sin número de mesa)"
+        };
+      }
+
+      if (!String(tableNumber || "").trim() && modes.includes("DELIVERY")) {
+        return {
+          mode: "DELIVERY",
+          reason: "Detectado automáticamente: Envío a domicilio"
+        };
+      }
+
+      const fallbackMode = modes[0] || "LOCAL";
+      return {
+        mode: fallbackMode,
+        reason: `Modalidad disponible: ${getDeliveryModeLabel(fallbackMode)}`
+      };
+    }
+
+    /**
+     * Construye un enlace directo de Google Maps a partir de coordenadas GPS.
+     *
+     * @param {number} latitude Latitud decimal.
+     * @param {number} longitude Longitud decimal.
+     * @returns {string} Enlace `https://maps.google.com/?q=lat,lng` o cadena vacía si las coordenadas no son finitas.
+     */
+    function buildGoogleMapsLocationUrl(latitude, longitude) {
+      const lat = Number(latitude);
+      const lng = Number(longitude);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return "";
+      return `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
     }
 
     /**
@@ -941,7 +1314,7 @@
     /**
      * Normaliza un color hexadecimal `#RRGGBB` y calcula si el texto sobre él debe ser claro u oscuro.
      *
-     * @param {string} rawHex Color hexadecimal recibido desde Firestore.
+     * @param {string} rawHex Color hexadecimal recibido desde Firestore o elegido por el usuario.
      * @param {string} themeId Plantilla (`ELEGANT`, `CLEAN`, `INFORMAL`).
      * @returns {{ accent: string, onAccent: string, accentSoft: string }}
      */
@@ -955,7 +1328,6 @@
       const b = parseInt(hex.slice(5, 7), 16);
       const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
-      // En plantilla oscura ELEGANTE, evita acentos demasiado oscuros sobre #121212.
       if (themeId === "ELEGANT" && luminance < 0.22) {
         return {
           accent: "#D4AF37",
@@ -999,10 +1371,11 @@
 
     /**
      * Filtra automáticamente los platillos agotados (`isAvailable === false`) y agrupa los
-     * disponibles por categoría respetando `sortOrder` y un término de búsqueda opcional.
+     * disponibles por categoría respetando `sortOrder` y un término de búsqueda opcional
+     * (busca en nombre, descripción, etiquetas e ingredientes).
      *
      * @param {Array<{id: string, name: string, sortOrder: number}>} categories Categorías del menú.
-     * @param {Array<{id: string, categoryId: string, name: string, description?: string, price: number, isAvailable: boolean, tags?: string[]}>} items Platillos descargados de Firestore.
+     * @param {Array<object>} items Platillos descargados de Firestore.
      * @param {string} [searchQuery=""] Texto de filtrado opcional.
      * @returns {Array<{ category: object, items: Array<object> }>} Grupos visibles con al menos un platillo disponible.
      */
@@ -1022,7 +1395,8 @@
               const haystack = [
                 item.name || "",
                 item.description || "",
-                ...(Array.isArray(item.tags) ? item.tags : [])
+                ...(Array.isArray(item.tags) ? item.tags : []),
+                ...(Array.isArray(item.ingredients) ? item.ingredients : [])
               ]
                 .join(" ")
                 .toLowerCase();
@@ -1065,7 +1439,7 @@
         case "LOCAL":
           return "🍽️ En mesa";
         case "PICKUP":
-          return "🛍️ Para llevar";
+          return "🏪 En sucursal";
         case "DELIVERY":
           return "🛵 A domicilio";
         default:
@@ -1074,18 +1448,10 @@
     }
 
     /**
-     * Formatea el ticket del pedido con emojis, subtotales, notas y número de mesa, y genera
-     * el enlace directo `https://wa.me/{whatsappNumber}?text={mensajeCodificado}`.
+     * Formatea el ticket del pedido con emojis, subtotales, notas, número de mesa y ubicación GPS
+     * de Google Maps (si aplica), generando el enlace `https://wa.me/{whatsappNumber}?text=...`.
      *
      * @param {object} params Parámetros del pedido.
-     * @param {string} params.businessName Nombre del negocio.
-     * @param {string} params.whatsappNumber Número de WhatsApp del negocio.
-     * @param {string} params.currencySymbol Símbolo monetario.
-     * @param {Array<{ name: string, price: number, quantity: number, note?: string }>} params.items Artículos del carrito.
-     * @param {string} params.deliveryMode Modalidad (`LOCAL`, `PICKUP`, `DELIVERY`).
-     * @param {string} [params.tableNumber=""] Número de mesa (si viene en QR o capturado).
-     * @param {string} [params.deliveryAddress=""] Dirección si la modalidad es `DELIVERY`.
-     * @param {string} [params.generalNote=""] Comentario general del pedido.
      * @returns {{ message: string, whatsappUrl: string }}
      */
     function buildWhatsAppOrder({
@@ -1096,6 +1462,7 @@
       deliveryMode,
       tableNumber = "",
       deliveryAddress = "",
+      locationUrl = "",
       generalNote = ""
     }) {
       const cleanPhone = String(whatsappNumber || "").replace(/\D+/g, "");
@@ -1109,7 +1476,10 @@
         lines.push(`🪑 Mesa: *#${String(tableNumber).trim()}*`);
       }
       if (deliveryMode === "DELIVERY" && String(deliveryAddress || "").trim()) {
-        lines.push(`📍 Dirección: ${String(deliveryAddress).trim()}`);
+        lines.push(`🏠 Dirección: ${String(deliveryAddress).trim()}`);
+      }
+      if (deliveryMode === "DELIVERY" && String(locationUrl || "").trim()) {
+        lines.push(`📍 Ubicación GPS: ${String(locationUrl).trim()}`);
       }
 
       lines.push("", "🧾 *Detalle del pedido:*");
@@ -1138,12 +1508,13 @@
 
     /* === MENUYA_PURE_LOGIC_END === */
 
-    // Datos realistas para el modo demostración interactiva (?demo=1 o sin FIREBASE_CONFIG)
+    const COLOR_PRESETS = ["#1B5E20", "#D84315", "#D4AF37", "#C62828", "#1565C0", "#6A1B9A", "#00695C", "#212121"];
+
     const DEMO_MENU_DATA = {
       profile: {
         id: "taqueria-el-sol",
         name: "Taquería El Sol",
-        whatsappNumber: "527299438560",
+        whatsappNumber: "525512345678",
         currencySymbol: "$",
         logoBase64: null,
         themeId: "CLEAN",
@@ -1163,7 +1534,8 @@
           description: "Carne adobada al trompo con piña asada, cilantro fresco y cebolla.",
           price: 85,
           isAvailable: true,
-          tags: ["Nuevo", "Picante"]
+          tags: ["Nuevo", "Picante"],
+          ingredients: ["Carne al pastor", "Tortilla de maíz", "Piña asada", "Cilantro", "Cebolla", "Salsa de árbol"]
         },
         {
           id: "item-barbacoa",
@@ -1172,16 +1544,18 @@
           description: "Suave carne cocida a fuego lento servida con consomé de la casa.",
           price: 95,
           isAvailable: true,
-          tags: ["Promo"]
+          tags: ["Promo"],
+          ingredients: ["Res braseada", "Consomé", "Tortilla hecha a mano", "Limón"]
         },
         {
           id: "item-carnitas",
           categoryId: "cat-tacos",
           name: "Tacos de Carnitas (Agotado)",
-          description: "Este platillo está marcado como agotado y se oculta automáticamente.",
+          description: "Oculto automáticamente cuando isAvailable es false.",
           price: 90,
           isAvailable: false,
-          tags: []
+          tags: [],
+          ingredients: []
         },
         {
           id: "item-horchata",
@@ -1190,7 +1564,8 @@
           description: "Preparada al día con arroz tostado, canela y toque de vainilla.",
           price: 35,
           isAvailable: true,
-          tags: ["Fresco"]
+          tags: ["Fresco"],
+          ingredients: ["Arroz", "Canela", "Leche evaporada", "Vainilla"]
         },
         {
           id: "item-flan",
@@ -1199,23 +1574,48 @@
           description: "Cremoso con caramelo artesanal de piloncillo.",
           price: 55,
           isAvailable: true,
-          tags: ["Especial"]
+          tags: ["Especial"],
+          ingredients: ["Leche condensada", "Huevo", "Queso crema", "Caramelo de piloncillo"]
         }
       ]
     };
 
     const state = {
       profile: null,
+      originalThemeId: "CLEAN",
+      originalPrimaryColorHex: "#1B5E20",
+      activeThemeId: "CLEAN",
+      activePrimaryColorHex: "#1B5E20",
+      customizerOpen: false,
       items: [],
       searchQuery: "",
       activeCategoryId: "",
       /** @type {Map<string, { item: object, quantity: number, note: string }>} */
       cart: new Map(),
       selectedDeliveryMode: "LOCAL",
+      autoDetectedModeReason: "",
       tableNumber: "",
       deliveryAddress: "",
+      gpsLocationUrl: "",
+      gpsCoordsLabel: "",
+      gpsStatusMessage: "",
+      isRequestingGps: false,
       generalNote: "",
-      isDemoMode: false
+      detailItemId: null,
+      detailQuantity: 1,
+      detailNote: ""
+    };
+
+    // Estado del Lightbox de Zoom
+    const zoomState = {
+      scale: 1,
+      translateX: 0,
+      translateY: 0,
+      pinchStartDist: 0,
+      pinchStartScale: 1,
+      dragStartX: 0,
+      dragStartY: 0,
+      isDragging: false
     };
 
     const appRoot = document.getElementById("appRoot");
@@ -1224,11 +1624,35 @@
     const cartCountBadge = document.getElementById("cartCountBadge");
     const cartTotalBar = document.getElementById("cartTotalBar");
     const openCartBtn = document.getElementById("openCartBtn");
+    const clearCartBtn = document.getElementById("clearCartBtn");
     const closeCartBtn = document.getElementById("closeCartBtn");
     const cartBackdrop = document.getElementById("cartBackdrop");
     const cartSheetBody = document.getElementById("cartSheetBody");
     const cartSheetTotal = document.getElementById("cartSheetTotal");
     const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+    const productBackdrop = document.getElementById("productBackdrop");
+    const closeProductBtn = document.getElementById("closeProductBtn");
+    const productSheetTitle = document.getElementById("productSheetTitle");
+    const productSheetBody = document.getElementById("productSheetBody");
+    const productSheetFooter = document.getElementById("productSheetFooter");
+    const zoomBackdrop = document.getElementById("zoomBackdrop");
+    const zoomStage = document.getElementById("zoomStage");
+    const zoomImage = document.getElementById("zoomImage");
+    const zoomCaption = document.getElementById("zoomCaption");
+    const zoomPercent = document.getElementById("zoomPercent");
+    const closeZoomBtn = document.getElementById("closeZoomBtn");
+    const zoomInBtn = document.getElementById("zoomInBtn");
+    const zoomOutBtn = document.getElementById("zoomOutBtn");
+    const zoomResetBtn = document.getElementById("zoomResetBtn");
+    const toastEl = document.getElementById("toast");
+
+    let toastTimer = null;
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
 
     function isFirebaseConfigured() {
       return (
@@ -1239,11 +1663,41 @@
       );
     }
 
+    function saveLocalAppearancePrefs() {
+      if (!state.profile?.id) return;
+      try {
+        localStorage.setItem(
+          `menuya_prefs_${state.profile.id}`,
+          JSON.stringify({
+            themeId: state.activeThemeId,
+            primaryColorHex: state.activePrimaryColorHex
+          })
+        );
+      } catch (_) {}
+    }
+
+    function loadLocalAppearancePrefs(businessId) {
+      try {
+        const raw = localStorage.getItem(`menuya_prefs_${businessId}`);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function clearLocalAppearancePrefs(businessId) {
+      try {
+        localStorage.removeItem(`menuya_prefs_${businessId}`);
+      } catch (_) {}
+    }
+
     function applyTheme(themeId, primaryColorHex) {
       const safeTheme = ["ELEGANT", "CLEAN", "INFORMAL"].includes(themeId) ? themeId : "CLEAN";
+      state.activeThemeId = safeTheme;
+      const palette = resolveAccentPalette(primaryColorHex, safeTheme);
+      state.activePrimaryColorHex = palette.accent;
       document.body.dataset.theme = safeTheme;
 
-      const palette = resolveAccentPalette(primaryColorHex, safeTheme);
       const rootStyle = document.documentElement.style;
       rootStyle.setProperty("--accent", palette.accent);
       rootStyle.setProperty("--on-accent", palette.onAccent);
@@ -1255,12 +1709,233 @@
       if (themeMeta) {
         themeMeta.setAttribute("content", safeTheme === "ELEGANT" ? "#121212" : palette.accent);
       }
+    }
 
-      document.querySelectorAll(".demo-theme-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.demoTheme === safeTheme);
+    /* ================= Lightbox de Zoom en imágenes ================= */
+    function updateZoomTransform() {
+      zoomState.scale = Math.min(4, Math.max(1, zoomState.scale));
+      if (zoomState.scale === 1) {
+        zoomState.translateX = 0;
+        zoomState.translateY = 0;
+      }
+      zoomImage.style.transform = `translate(${zoomState.translateX}px, ${zoomState.translateY}px) scale(${zoomState.scale})`;
+      zoomPercent.textContent = `${Math.round(zoomState.scale * 100)}%`;
+    }
+
+    function openImageZoom(src, caption) {
+      if (!src) return;
+      zoomImage.src = src;
+      zoomCaption.textContent = caption || "Imagen ampliada";
+      zoomState.scale = 1;
+      zoomState.translateX = 0;
+      zoomState.translateY = 0;
+      updateZoomTransform();
+      zoomBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeImageZoom() {
+      zoomBackdrop.classList.remove("open");
+      if (!cartBackdrop.classList.contains("open") && !productBackdrop.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    zoomInBtn.addEventListener("click", () => {
+      zoomState.scale += 0.5;
+      updateZoomTransform();
+    });
+    zoomOutBtn.addEventListener("click", () => {
+      zoomState.scale -= 0.5;
+      updateZoomTransform();
+    });
+    zoomResetBtn.addEventListener("click", () => {
+      zoomState.scale = 1;
+      updateZoomTransform();
+    });
+    closeZoomBtn.addEventListener("click", closeImageZoom);
+    zoomBackdrop.addEventListener("click", (e) => {
+      if (e.target === zoomBackdrop || e.target === zoomStage) closeImageZoom();
+    });
+    zoomImage.addEventListener("dblclick", () => {
+      zoomState.scale = zoomState.scale > 1.2 ? 1 : 2.2;
+      updateZoomTransform();
+    });
+
+    // Soporte táctil pinch-to-zoom y paneo
+    zoomStage.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 2) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        zoomState.pinchStartDist = Math.hypot(dx, dy);
+        zoomState.pinchStartScale = zoomState.scale;
+      } else if (e.touches.length === 1 && zoomState.scale > 1) {
+        zoomState.isDragging = true;
+        zoomState.dragStartX = e.touches[0].clientX - zoomState.translateX;
+        zoomState.dragStartY = e.touches[0].clientY - zoomState.translateY;
+      }
+    }, { passive: true });
+
+    zoomStage.addEventListener("touchmove", (e) => {
+      if (e.touches.length === 2 && zoomState.pinchStartDist > 0) {
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const dist = Math.hypot(dx, dy);
+        zoomState.scale = zoomState.pinchStartScale * (dist / zoomState.pinchStartDist);
+        updateZoomTransform();
+      } else if (e.touches.length === 1 && zoomState.isDragging && zoomState.scale > 1) {
+        zoomState.translateX = e.touches[0].clientX - zoomState.dragStartX;
+        zoomState.translateY = e.touches[0].clientY - zoomState.dragStartY;
+        updateZoomTransform();
+      }
+    }, { passive: true });
+
+    zoomStage.addEventListener("touchend", () => {
+      zoomState.isDragging = false;
+      zoomState.pinchStartDist = 0;
+    });
+
+    /* ================= Vista Single del Producto ================= */
+    function openProductDetail(itemId) {
+      const item = state.items.find((entry) => entry.id === itemId && entry.isAvailable !== false);
+      if (!item) return;
+
+      const existing = state.cart.get(itemId);
+      state.detailItemId = itemId;
+      state.detailQuantity = existing ? existing.quantity : 1;
+      state.detailNote = existing ? existing.note : "";
+      renderProductDetailSheet();
+      productBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProductDetail() {
+      state.detailItemId = null;
+      productBackdrop.classList.remove("open");
+      if (!cartBackdrop.classList.contains("open") && !zoomBackdrop.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function renderProductDetailSheet() {
+      const item = state.items.find((entry) => entry.id === state.detailItemId);
+      const profile = state.profile;
+      if (!item || !profile) return;
+
+      const currency = profile.currencySymbol || "$";
+      const imgUri = toWebpDataUri(item.imageBase64);
+      const tags = Array.isArray(item.tags) ? item.tags : [];
+      const ingredients = Array.isArray(item.ingredients) ? item.ingredients.filter(Boolean) : [];
+      const isAlreadyInCart = state.cart.has(item.id);
+
+      productSheetTitle.textContent = item.name;
+      productSheetBody.innerHTML = `
+        <div class="product-hero-wrap" id="detailHeroMedia">
+          ${
+            imgUri
+              ? `<img src="${escapeHtml(imgUri)}" alt="${escapeHtml(item.name)}" />
+                 <button type="button" class="product-zoom-pill" id="detailZoomBtn">🔍 Ver grande</button>`
+              : `<span style="font-size: 52px; opacity: 0.65;">🍽️</span>`
+          }
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          ${
+            tags.length > 0
+              ? `<div class="dish-tags">${tags
+                  .map((tag) => `<span class="dish-tag">${escapeHtml(tag)}</span>`)
+                  .join("")}</div>`
+              : ""
+          }
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;">
+            <h2 style="font-family: var(--font-title); font-size: 22px;">${escapeHtml(item.name)}</h2>
+            <span class="dish-price" style="font-size: 20px;">${escapeHtml(formatCurrency(currency, item.price))}</span>
+          </div>
+          ${
+            item.description
+              ? `<p style="font-size: 14px; color: var(--text-secondary);">${escapeHtml(item.description)}</p>`
+              : ""
+          }
+        </div>
+
+        <div>
+          <span class="mode-section-label">🥗 Ingredientes</span>
+          ${
+            ingredients.length > 0
+              ? `<div class="ingredients-list">${ingredients
+                  .map((ing) => `<span class="ingredient-pill">• ${escapeHtml(ing)}</span>`)
+                  .join("")}</div>`
+              : `<p style="font-size: 13px; color: var(--text-secondary);">Sin lista detallada de ingredientes registrada.</p>`
+          }
+        </div>
+
+        <div>
+          <label class="mode-section-label" for="detailNoteInput">Nota para cocina (opcional)</label>
+          <input
+            id="detailNoteInput"
+            class="field-input"
+            type="text"
+            placeholder="Ej. sin cebolla, bien cocido, salsa aparte"
+            value="${escapeHtml(state.detailNote)}"
+            maxlength="120"
+          />
+        </div>
+      `;
+
+      const subtotal = (Number(item.price) || 0) * state.detailQuantity;
+      productSheetFooter.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div class="stepper" style="padding: 6px 10px;">
+            <button type="button" class="stepper-btn" id="detailDecBtn" aria-label="Menos">−</button>
+            <span class="stepper-qty" id="detailQtyVal" style="font-size: 15px;">${state.detailQuantity}</span>
+            <button type="button" class="stepper-btn" id="detailIncBtn" aria-label="Más">+</button>
+          </div>
+          <button type="button" class="add-btn" id="detailConfirmBtn" style="flex: 1; justify-content: center; padding: 13px 16px; font-size: 14px;">
+            ${isAlreadyInCart ? "Actualizar" : "Agregar"} • ${escapeHtml(formatCurrency(currency, subtotal))}
+          </button>
+        </div>
+      `;
+
+      if (imgUri) {
+        const openZoom = () => openImageZoom(imgUri, item.name);
+        document.getElementById("detailHeroMedia")?.addEventListener("click", openZoom);
+        document.getElementById("detailZoomBtn")?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openZoom();
+        });
+      }
+
+      document.getElementById("detailNoteInput")?.addEventListener("input", (e) => {
+        state.detailNote = e.target.value;
+      });
+      document.getElementById("detailDecBtn")?.addEventListener("click", () => {
+        if (state.detailQuantity > 1) {
+          state.detailQuantity -= 1;
+          renderProductDetailSheet();
+        }
+      });
+      document.getElementById("detailIncBtn")?.addEventListener("click", () => {
+        state.detailQuantity += 1;
+        renderProductDetailSheet();
+      });
+      document.getElementById("detailConfirmBtn")?.addEventListener("click", () => {
+        state.cart.set(item.id, {
+          item,
+          quantity: state.detailQuantity,
+          note: state.detailNote.trim()
+        });
+        closeProductDetail();
+        renderMenu();
+        showToast(`Agregado: ${state.detailQuantity}x ${item.name}`);
       });
     }
 
+    closeProductBtn.addEventListener("click", closeProductDetail);
+    productBackdrop.addEventListener("click", (e) => {
+      if (e.target === productBackdrop) closeProductDetail();
+    });
+
+    /* ================= Render principal del Menú ================= */
     function renderErrorState(title, message, showDemoCta = false) {
       appRoot.innerHTML = `
         <div class="state-panel">
@@ -1292,6 +1967,18 @@
         .map((m) => getDeliveryModeLabel(m))
         .join(" • ");
 
+      const swatchesHtml = COLOR_PRESETS.map(
+        (hex) => `
+          <button
+            type="button"
+            class="color-swatch ${state.activePrimaryColorHex.toUpperCase() === hex ? "active" : ""}"
+            style="background: ${hex};"
+            data-pick-color="${hex}"
+            aria-label="Color ${hex}"
+          ></button>
+        `
+      ).join("");
+
       const categoryPillsHtml = groups
         .map(
           (g) => `
@@ -1306,11 +1993,7 @@
 
       const sectionsHtml =
         groups.length === 0
-          ? `
-          <div class="state-panel">
-            <p style="color: var(--text-secondary);">No encontramos platillos disponibles con esa búsqueda.</p>
-          </div>
-        `
+          ? `<div class="state-panel"><p style="color: var(--text-secondary);">No encontramos platillos disponibles con esa búsqueda.</p></div>`
           : groups
               .map(
                 (group) => `
@@ -1330,7 +2013,7 @@
       appRoot.innerHTML = `
         <header class="brand-header">
           <div class="brand-card">
-            <div class="brand-logo" aria-hidden="true">
+            <div class="brand-logo" id="brandLogoBox" title="${logoUri ? "Tocar para ampliar logo" : ""}">
               ${logoUri ? `<img src="${escapeHtml(logoUri)}" alt="${escapeHtml(profile.name)}" />` : escapeHtml((profile.name || "M").charAt(0).toUpperCase())}
             </div>
             <div class="brand-meta">
@@ -1340,8 +2023,41 @@
                 <span class="modes-subtitle">${escapeHtml(modesSummary)}</span>
               </div>
             </div>
+            <button type="button" class="customize-btn" id="toggleCustomizerBtn" aria-expanded="${state.customizerOpen}">
+              <span>🎨</span><span>Colores</span>
+            </button>
           </div>
         </header>
+
+        <section id="customizerPanel" class="customizer-panel ${state.customizerOpen ? "open" : ""}" aria-label="Personalizar colores del menú">
+          <div class="customizer-row">
+            <span style="font-size: 13px; font-weight: 700;">Personalizar estilo y color</span>
+            <button type="button" class="mini-chip-btn" id="resetThemeBtn">Restaurar original</button>
+          </div>
+          <div class="swatch-row">
+            ${swatchesHtml}
+            <input
+              type="color"
+              id="customColorInput"
+              class="color-input-native"
+              value="${escapeHtml(state.activePrimaryColorHex)}"
+              aria-label="Elegir color personalizado"
+            />
+          </div>
+          <div class="swatch-row">
+            ${["CLEAN", "ELEGANT", "INFORMAL"]
+              .map(
+                (t) => `
+                <button
+                  type="button"
+                  class="mini-chip-btn ${state.activeThemeId === t ? "active" : ""}"
+                  data-pick-theme="${t}"
+                >${t === "CLEAN" ? "Limpio" : t === "ELEGANT" ? "Elegante" : "Informal"}</button>
+              `
+              )
+              .join("")}
+          </div>
+        </section>
 
         <nav class="sticky-nav" aria-label="Navegación de categorías">
           <div class="search-box">
@@ -1352,7 +2068,7 @@
               type="search"
               placeholder="Buscar platillo o ingrediente..."
               value="${escapeHtml(state.searchQuery)}"
-              aria-label="Buscar platillo"
+              aria-label="Buscar platillo o ingrediente"
             />
           </div>
           <div class="category-pills">${categoryPillsHtml}</div>
@@ -1361,6 +2077,48 @@
         <div class="menu-content">${sectionsHtml}</div>
       `;
 
+      // Logo zoom
+      if (logoUri) {
+        document.getElementById("brandLogoBox")?.addEventListener("click", () => {
+          openImageZoom(logoUri, profile.name);
+        });
+      }
+
+      // Personalizador de colores y tema
+      document.getElementById("toggleCustomizerBtn")?.addEventListener("click", () => {
+        state.customizerOpen = !state.customizerOpen;
+        document.getElementById("customizerPanel")?.classList.toggle("open", state.customizerOpen);
+      });
+
+      appRoot.querySelectorAll("[data-pick-color]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyTheme(state.activeThemeId, btn.dataset.pickColor);
+          saveLocalAppearancePrefs();
+          renderMenu();
+        });
+      });
+
+      document.getElementById("customColorInput")?.addEventListener("input", (e) => {
+        applyTheme(state.activeThemeId, e.target.value);
+        saveLocalAppearancePrefs();
+      });
+
+      appRoot.querySelectorAll("[data-pick-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyTheme(btn.dataset.pickTheme, state.activePrimaryColorHex);
+          saveLocalAppearancePrefs();
+          renderMenu();
+        });
+      });
+
+      document.getElementById("resetThemeBtn")?.addEventListener("click", () => {
+        clearLocalAppearancePrefs(profile.id);
+        applyTheme(state.originalThemeId, state.originalPrimaryColorHex);
+        renderMenu();
+        showToast("Colores originales restaurados");
+      });
+
+      // Búsqueda
       const searchInput = document.getElementById("menuSearchInput");
       if (searchInput) {
         searchInput.addEventListener("input", (event) => {
@@ -1375,6 +2133,7 @@
         });
       }
 
+      // Saltar a categoría
       appRoot.querySelectorAll("[data-jump-category]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const catId = btn.dataset.jumpCategory;
@@ -1382,16 +2141,37 @@
           appRoot.querySelectorAll(".cat-pill").forEach((pill) => {
             pill.classList.toggle("active", pill.dataset.jumpCategory === catId);
           });
-          const target = document.getElementById(`cat-${catId}`);
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          document.getElementById(`cat-${catId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
 
+      // Tap en tarjeta -> Vista single del producto
+      appRoot.querySelectorAll("[data-open-item]").forEach((card) => {
+        card.addEventListener("click", () => openProductDetail(card.dataset.openItem));
+      });
+
+      // Tap en botón de zoom de imagen
+      appRoot.querySelectorAll("[data-zoom-item]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const target = state.items.find((i) => i.id === btn.dataset.zoomItem);
+          const src = toWebpDataUri(target?.imageBase64);
+          if (src) openImageZoom(src, target.name);
+        });
+      });
+
+      // Botones rápidos + / - en tarjeta
       appRoot.querySelectorAll("[data-add-item]").forEach((btn) => {
-        btn.addEventListener("click", () => updateCartQuantity(btn.dataset.addItem, 1));
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          updateCartQuantity(btn.dataset.addItem, 1);
+        });
       });
       appRoot.querySelectorAll("[data-dec-item]").forEach((btn) => {
-        btn.addEventListener("click", () => updateCartQuantity(btn.dataset.decItem, -1));
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          updateCartQuantity(btn.dataset.decItem, -1);
+        });
       });
 
       renderFloatingCartBar();
@@ -1402,6 +2182,7 @@
       const cartEntry = state.cart.get(item.id);
       const qty = cartEntry ? cartEntry.quantity : 0;
       const tags = Array.isArray(item.tags) ? item.tags.slice(0, 3) : [];
+      const ingredientCount = Array.isArray(item.ingredients) ? item.ingredients.filter(Boolean).length : 0;
 
       const actionHtml =
         qty > 0
@@ -1415,11 +2196,12 @@
           : `<button type="button" class="add-btn" data-add-item="${escapeHtml(item.id)}">+ Agregar</button>`;
 
       return `
-        <article class="dish-card">
+        <article class="dish-card" data-open-item="${escapeHtml(item.id)}">
           <div class="dish-media">
             ${
               imgUri
-                ? `<img src="${escapeHtml(imgUri)}" alt="${escapeHtml(item.name)}" loading="lazy" />`
+                ? `<img src="${escapeHtml(imgUri)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+                   <button type="button" class="zoom-hint-badge" data-zoom-item="${escapeHtml(item.id)}" aria-label="Ampliar imagen de ${escapeHtml(item.name)}">🔍</button>`
                 : `<span class="dish-media-placeholder" aria-hidden="true">🍽️</span>`
             }
           </div>
@@ -1433,6 +2215,11 @@
             }
             <h3 class="dish-name">${escapeHtml(item.name)}</h3>
             ${item.description ? `<p class="dish-desc">${escapeHtml(item.description)}</p>` : ""}
+            ${
+              ingredientCount > 0
+                ? `<span class="dish-ingredients-hint">🥗 Ver ${ingredientCount} ingrediente${ingredientCount === 1 ? "" : "s"}</span>`
+                : ""
+            }
             <div class="dish-footer">
               <span class="dish-price">${escapeHtml(formatCurrency(currencySymbol, item.price))}</span>
               ${actionHtml}
@@ -1442,6 +2229,7 @@
       `;
     }
 
+    /* ================= Carrito + Limpiar + GPS ================= */
     function updateCartQuantity(itemId, delta) {
       const item = state.items.find((entry) => entry.id === itemId && entry.isAvailable !== false);
       if (!item) return;
@@ -1462,6 +2250,47 @@
       if (cartBackdrop.classList.contains("open")) {
         renderCartSheet();
       }
+    }
+
+    function clearEntireCart() {
+      state.cart.clear();
+      state.generalNote = "";
+      closeCartSheet();
+      renderMenu();
+      showToast("Carrito vaciado por completo");
+    }
+
+    function requestUserGpsLocation() {
+      if (!("geolocation" in navigator)) {
+        state.gpsStatusMessage = "Tu navegador no soporta geolocalización. Ingresa tu dirección manualmente.";
+        renderCartSheet();
+        return;
+      }
+
+      state.isRequestingGps = true;
+      state.gpsStatusMessage = "Obteniendo tu ubicación GPS...";
+      renderCartSheet();
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          state.gpsLocationUrl = buildGoogleMapsLocationUrl(latitude, longitude);
+          state.gpsCoordsLabel = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+          state.isRequestingGps = false;
+          state.gpsStatusMessage = "";
+          renderCartSheet();
+          showToast("Ubicación GPS agregada al pedido");
+        },
+        (err) => {
+          state.isRequestingGps = false;
+          state.gpsStatusMessage =
+            err.code === 1
+              ? "Permiso de ubicación denegado. Puedes escribir tu dirección abajo."
+              : "No pudimos obtener el GPS. Intenta de nuevo o escribe tu dirección.";
+          renderCartSheet();
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+      );
     }
 
     function getCartEntriesArray() {
@@ -1561,13 +2390,30 @@
         `
           : state.selectedDeliveryMode === "DELIVERY"
           ? `
-          <div>
-            <label class="mode-section-label" for="sheetAddressInput">Dirección de entrega</label>
+          <div class="gps-box">
+            <span class="mode-section-label" style="margin-bottom: 0;">📍 Ubicación para envío a domicilio</span>
+            <button type="button" class="gps-btn" id="requestGpsBtn" ${state.isRequestingGps ? "disabled" : ""}>
+              <span>${state.isRequestingGps ? "⏳" : "📍"}</span>
+              <span>${state.isRequestingGps ? "Obteniendo ubicación..." : state.gpsLocationUrl ? "Actualizar mi ubicación GPS" : "Usar mi ubicación actual (GPS)"}</span>
+            </button>
+            ${
+              state.gpsLocationUrl
+                ? `<div class="gps-status-chip">
+                    <a href="${escapeHtml(state.gpsLocationUrl)}" target="_blank" rel="noopener noreferrer" style="color: inherit;">Mapa listo (${escapeHtml(state.gpsCoordsLabel)})</a>
+                    <button type="button" id="clearGpsBtn" style="border: none; background: transparent; color: var(--danger); font-weight: 700; cursor: pointer;">Quitar</button>
+                  </div>`
+                : ""
+            }
+            ${
+              state.gpsStatusMessage
+                ? `<p style="font-size: 12px; color: var(--text-secondary);">${escapeHtml(state.gpsStatusMessage)}</p>`
+                : ""
+            }
             <input
               id="sheetAddressInput"
               class="field-input"
               type="text"
-              placeholder="Calle, número y referencias"
+              placeholder="Calle, número exterior/interior y referencias"
               value="${escapeHtml(state.deliveryAddress)}"
               maxlength="180"
             />
@@ -1582,6 +2428,7 @@
 
         <div>
           <span class="mode-section-label">Modalidad de entrega</span>
+          ${state.autoDetectedModeReason ? `<p class="auto-mode-hint">${escapeHtml(state.autoDetectedModeReason)}</p>` : ""}
           <div class="mode-pills">${modesHtml}</div>
         </div>
 
@@ -1618,28 +2465,27 @@
       cartSheetBody.querySelectorAll("[data-select-mode]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.selectedDeliveryMode = btn.dataset.selectMode;
+          state.autoDetectedModeReason = "";
           renderCartSheet();
         });
       });
 
-      const tableInput = document.getElementById("sheetTableInput");
-      if (tableInput) {
-        tableInput.addEventListener("input", () => {
-          state.tableNumber = tableInput.value.trim();
-        });
-      }
-      const addressInput = document.getElementById("sheetAddressInput");
-      if (addressInput) {
-        addressInput.addEventListener("input", () => {
-          state.deliveryAddress = addressInput.value;
-        });
-      }
-      const generalNoteInput = document.getElementById("sheetGeneralNote");
-      if (generalNoteInput) {
-        generalNoteInput.addEventListener("input", () => {
-          state.generalNote = generalNoteInput.value;
-        });
-      }
+      document.getElementById("requestGpsBtn")?.addEventListener("click", requestUserGpsLocation);
+      document.getElementById("clearGpsBtn")?.addEventListener("click", () => {
+        state.gpsLocationUrl = "";
+        state.gpsCoordsLabel = "";
+        renderCartSheet();
+      });
+
+      document.getElementById("sheetTableInput")?.addEventListener("input", (e) => {
+        state.tableNumber = e.target.value.trim();
+      });
+      document.getElementById("sheetAddressInput")?.addEventListener("input", (e) => {
+        state.deliveryAddress = e.target.value;
+      });
+      document.getElementById("sheetGeneralNote")?.addEventListener("input", (e) => {
+        state.generalNote = e.target.value;
+      });
     }
 
     function openCartSheet() {
@@ -1650,17 +2496,22 @@
 
     function closeCartSheet() {
       cartBackdrop.classList.remove("open");
-      document.body.style.overflow = "";
+      if (!productBackdrop.classList.contains("open") && !zoomBackdrop.classList.contains("open")) {
+        document.body.style.overflow = "";
+      }
     }
 
     openCartBtn.addEventListener("click", openCartSheet);
+    clearCartBtn.addEventListener("click", clearEntireCart);
     closeCartBtn.addEventListener("click", closeCartSheet);
     cartBackdrop.addEventListener("click", (event) => {
       if (event.target === cartBackdrop) closeCartSheet();
     });
     window.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && cartBackdrop.classList.contains("open")) {
-        closeCartSheet();
+      if (event.key === "Escape") {
+        if (zoomBackdrop.classList.contains("open")) closeImageZoom();
+        else if (productBackdrop.classList.contains("open")) closeProductDetail();
+        else if (cartBackdrop.classList.contains("open")) closeCartSheet();
       }
     });
 
@@ -1677,26 +2528,11 @@
         deliveryMode: state.selectedDeliveryMode,
         tableNumber: state.tableNumber,
         deliveryAddress: state.deliveryAddress,
+        locationUrl: state.gpsLocationUrl,
         generalNote: state.generalNote
       });
 
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-    });
-
-    document.querySelectorAll(".demo-theme-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (!state.profile) return;
-        const selectedTheme = btn.dataset.demoTheme;
-        state.profile.themeId = selectedTheme;
-        const defaultAccent =
-          selectedTheme === "ELEGANT"
-            ? "#D4AF37"
-            : selectedTheme === "INFORMAL"
-            ? "#D84315"
-            : "#1B5E20";
-        state.profile.primaryColorHex = defaultAccent;
-        applyTheme(selectedTheme, defaultAccent);
-      });
     });
 
     async function loadMenuFromFirestore(businessSlug) {
@@ -1705,9 +2541,7 @@
 
       const menuRef = doc(db, "menus", businessSlug);
       const menuSnap = await getDoc(menuRef);
-      if (!menuSnap.exists()) {
-        return null;
-      }
+      if (!menuSnap.exists()) return null;
 
       const itemsSnap = await getDocs(collection(db, "menus", businessSlug, "items"));
       const items = itemsSnap.docs.map((itemDoc) => ({
@@ -1721,27 +2555,42 @@
       };
     }
 
-    async function bootstrap() {
-      const { businessId, tableNumber, themeOverride, isDemo } = parseMenuQueryParams(
-        window.location.search
-      );
-      state.tableNumber = tableNumber;
-      if (tableNumber) {
-        state.selectedDeliveryMode = "LOCAL";
-      }
+    function hydrateLoadedMenu(profile, items, queryParams) {
+      state.profile = profile;
+      state.items = items;
+      state.originalThemeId = profile.themeId || "CLEAN";
+      state.originalPrimaryColorHex = profile.primaryColorHex || "#1B5E20";
 
-      if (isDemo || (!businessId && !isFirebaseConfigured())) {
-        state.isDemoMode = true;
-        state.profile = structuredClone(DEMO_MENU_DATA.profile);
-        state.items = structuredClone(DEMO_MENU_DATA.items);
-        if (themeOverride) state.profile.themeId = themeOverride;
+      const detected = detectInitialDeliveryMode({
+        tableNumber: queryParams.tableNumber,
+        modeOverride: queryParams.modeOverride,
+        enabledModes: profile.deliveryModes
+      });
+      state.selectedDeliveryMode = detected.mode;
+      state.autoDetectedModeReason = detected.reason;
+
+      const savedPrefs = loadLocalAppearancePrefs(profile.id);
+      const resolvedTheme = queryParams.themeOverride || savedPrefs?.themeId || state.originalThemeId;
+      const resolvedColor = savedPrefs?.primaryColorHex || state.originalPrimaryColorHex;
+      applyTheme(resolvedTheme, resolvedColor);
+      renderMenu();
+    }
+
+    async function bootstrap() {
+      const queryParams = parseMenuQueryParams(window.location.search);
+      state.tableNumber = queryParams.tableNumber;
+
+      if (queryParams.isDemo || (!queryParams.businessId && !isFirebaseConfigured())) {
         demoBanner.style.display = "flex";
-        applyTheme(state.profile.themeId, state.profile.primaryColorHex);
-        renderMenu();
+        hydrateLoadedMenu(
+          structuredClone(DEMO_MENU_DATA.profile),
+          structuredClone(DEMO_MENU_DATA.items),
+          queryParams
+        );
         return;
       }
 
-      if (!businessId) {
+      if (!queryParams.businessId) {
         renderErrorState(
           "Escanea el código QR del restaurante",
           "Abre este visor utilizando el enlace ?id=tu-negocio generado desde la app MenúYa.",
@@ -1753,28 +2602,23 @@
       if (!isFirebaseConfigured()) {
         renderErrorState(
           "Falta configurar Firebase Web",
-          "Reemplaza FIREBASE_CONFIG dentro de index.html con los datos de tu proyecto de Firebase para leer cartas en vivo.",
+          "Reemplaza FIREBASE_CONFIG dentro de index.html con los datos de tu proyecto de Firebase.",
           true
         );
         return;
       }
 
       try {
-        const loaded = await loadMenuFromFirestore(businessId);
+        const loaded = await loadMenuFromFirestore(queryParams.businessId);
         if (!loaded) {
           renderErrorState(
             "Carta no encontrada",
-            `No encontramos una carta publicada para "${businessId}". Verifica que haya sido publicada desde la app MenúYa.`,
+            `No encontramos una carta publicada para "${queryParams.businessId}". Verifica que haya sido publicada desde la app MenúYa.`,
             false
           );
           return;
         }
-
-        state.profile = loaded.profile;
-        state.items = loaded.items;
-        const resolvedTheme = themeOverride || state.profile.themeId || "CLEAN";
-        applyTheme(resolvedTheme, state.profile.primaryColorHex);
-        renderMenu();
+        hydrateLoadedMenu(loaded.profile, loaded.items, queryParams);
       } catch (error) {
         console.error("Error cargando carta desde Firestore:", error);
         renderErrorState(

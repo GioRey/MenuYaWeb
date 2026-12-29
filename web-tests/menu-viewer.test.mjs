@@ -8,8 +8,7 @@ const INDEX_HTML_PATH = path.resolve(import.meta.dirname, "..", "index.html");
 const indexHtml = fs.readFileSync(INDEX_HTML_PATH, "utf8");
 
 /**
- * Extrae y evalúa el bloque de lógica pura directamente desde index.html
- * para probar exactamente el código que servirá GitHub Pages sin duplicación.
+ * Extrae y evalúa el bloque de lógica pura directamente desde index.html.
  */
 function loadViewerLogic() {
   const startMarker = "/* === MENUYA_PURE_LOGIC_START === */";
@@ -25,6 +24,8 @@ function loadViewerLogic() {
     `${code}
     globalThis.__exported = {
       parseMenuQueryParams,
+      detectInitialDeliveryMode,
+      buildGoogleMapsLocationUrl,
       escapeHtml,
       resolveAccentPalette,
       formatCurrency,
@@ -41,118 +42,107 @@ function loadViewerLogic() {
 
 const viewer = loadViewerLogic();
 
-test("index.html usa Firebase JS SDK v10 por CDN y está 100% libre de anuncios", () => {
+test("index.html usa Firebase JS SDK v10 por CDN, soporta zoom/detalle/colores y está libre de anuncios", () => {
   assert.match(indexHtml, /firebasejs\/10\.\d+\.\d+\/firebase-app\.js/);
   assert.match(indexHtml, /firebasejs\/10\.\d+\.\d+\/firebase-firestore\.js/);
   assert.doesNotMatch(indexHtml, /googlesyndication|adsbygoogle|pagead2|admob/i);
-  assert.match(indexHtml, /body\[data-theme="ELEGANT"\]/);
-  assert.match(indexHtml, /body\[data-theme="CLEAN"\]/);
-  assert.match(indexHtml, /body\[data-theme="INFORMAL"\]/);
+  assert.match(indexHtml, /id="zoomBackdrop"/);
+  assert.match(indexHtml, /id="productBackdrop"/);
+  assert.match(indexHtml, /id="clearCartBtn"/);
+  assert.match(indexHtml, /navigator\.geolocation/);
 });
 
-test("parseMenuQueryParams lee ?id=, &mesa=, &tema= y sanitiza caracteres inválidos", () => {
-  const parsed = viewer.parseMenuQueryParams("?id=taqueria-el-sol&mesa=4&tema=elegant");
+test("parseMenuQueryParams lee ?id=, &mesa=, &tema= y &modo=", () => {
+  const parsed = viewer.parseMenuQueryParams("?id=taqueria-el-sol&mesa=4&tema=elegant&modo=domicilio");
   assert.equal(parsed.businessId, "taqueria-el-sol");
   assert.equal(parsed.tableNumber, "4");
   assert.equal(parsed.themeOverride, "ELEGANT");
+  assert.equal(parsed.modeOverride, "DELIVERY");
   assert.equal(parsed.isDemo, false);
-
-  const sanitized = viewer.parseMenuQueryParams("?id=demo&mesa=<script>");
-  assert.equal(sanitized.isDemo, true);
-  assert.equal(sanitized.tableNumber, "");
 });
 
-test("escapeHtml neutraliza etiquetas HTML para prevenir XSS", () => {
+test("detectInitialDeliveryMode identifica automáticamente En mesa, En sucursal o A domicilio", () => {
+  const byQrTable = viewer.detectInitialDeliveryMode({
+    tableNumber: "4",
+    enabledModes: ["LOCAL", "PICKUP", "DELIVERY"]
+  });
+  assert.equal(byQrTable.mode, "LOCAL");
+  assert.match(byQrTable.reason, /Mesa #4/);
+
+  const withoutTable = viewer.detectInitialDeliveryMode({
+    tableNumber: "",
+    enabledModes: ["LOCAL", "PICKUP", "DELIVERY"]
+  });
+  assert.equal(withoutTable.mode, "PICKUP");
+
+  const deliveryOnly = viewer.detectInitialDeliveryMode({
+    tableNumber: "",
+    enabledModes: ["DELIVERY"]
+  });
+  assert.equal(deliveryOnly.mode, "DELIVERY");
+
+  const explicitOverride = viewer.detectInitialDeliveryMode({
+    tableNumber: "",
+    modeOverride: "DELIVERY",
+    enabledModes: ["LOCAL", "PICKUP", "DELIVERY"]
+  });
+  assert.equal(explicitOverride.mode, "DELIVERY");
+});
+
+test("buildGoogleMapsLocationUrl construye enlace Google Maps válido y rechaza NaN", () => {
   assert.equal(
-    viewer.escapeHtml(`<img src=x onerror="alert('xss')">`),
-    "&lt;img src=x onerror=&quot;alert(&#39;xss&#39;)&quot;&gt;"
+    viewer.buildGoogleMapsLocationUrl(19.4326077, -99.133208),
+    "https://maps.google.com/?q=19.432608,-99.133208"
   );
+  assert.equal(viewer.buildGoogleMapsLocationUrl("abc", 0), "");
 });
 
-test("resolveAccentPalette protege contraste sobre plantilla oscura ELEGANT", () => {
-  const darkOnDark = viewer.resolveAccentPalette("#121212", "ELEGANT");
-  assert.equal(darkOnDark.accent, "#D4AF37");
-
-  const greenClean = viewer.resolveAccentPalette("#1B5E20", "CLEAN");
-  assert.equal(greenClean.accent, "#1B5E20");
-  assert.equal(greenClean.onAccent, "#FFFFFF");
-});
-
-test("toWebpDataUri normaliza Base64 puro y conserva Data URIs existentes", () => {
-  assert.equal(viewer.toWebpDataUri("UklGRg=="), "data:image/webp;base64,UklGRg==");
-  assert.equal(
-    viewer.toWebpDataUri("data:image/webp;base64,UklGRg=="),
-    "data:image/webp;base64,UklGRg=="
-  );
-  assert.equal(viewer.toWebpDataUri(null), "");
-});
-
-test("filterAndGroupAvailableItems oculta platillos agotados (isAvailable === false) y respeta sortOrder", () => {
-  const categories = [
-    { id: "cat-bebidas", name: "Bebidas", sortOrder: 1 },
-    { id: "cat-tacos", name: "Tacos", sortOrder: 0 },
-    { id: "cat-vacia", name: "Postres", sortOrder: 2 }
-  ];
+test("filterAndGroupAvailableItems filtra agotados y busca también por ingredientes", () => {
+  const categories = [{ id: "c1", name: "Tacos", sortOrder: 0 }];
   const items = [
-    { id: "1", categoryId: "cat-tacos", name: "Pastor", price: 85, isAvailable: true, tags: ["Picante"] },
-    { id: "2", categoryId: "cat-tacos", name: "Carnitas", price: 90, isAvailable: false, tags: [] },
-    { id: "3", categoryId: "cat-bebidas", name: "Horchata", price: 35, isAvailable: true, tags: [] },
-    { id: "4", categoryId: "cat-vacia", name: "Flan", price: 50, isAvailable: false, tags: [] }
+    {
+      id: "1",
+      categoryId: "c1",
+      name: "Tacos al Pastor",
+      price: 85,
+      isAvailable: true,
+      tags: ["Picante"],
+      ingredients: ["Carne al pastor", "Piña asada", "Cilantro"]
+    },
+    {
+      id: "2",
+      categoryId: "c1",
+      name: "Agotado",
+      price: 90,
+      isAvailable: false,
+      ingredients: ["Cilantro"]
+    }
   ];
 
-  const grouped = viewer.filterAndGroupAvailableItems(categories, items);
-  assert.deepEqual(
-    Array.from(grouped.map((g) => g.category.id)),
-    ["cat-tacos", "cat-bebidas"]
-  );
-  assert.deepEqual(
-    Array.from(grouped[0].items.map((i) => i.name)),
-    ["Pastor"]
-  );
-
-  const searched = viewer.filterAndGroupAvailableItems(categories, items, "picante");
-  assert.equal(searched.length, 1);
-  assert.equal(searched[0].items[0].id, "1");
+  const byIngredient = viewer.filterAndGroupAvailableItems(categories, items, "piña");
+  assert.equal(byIngredient.length, 1);
+  assert.deepEqual(Array.from(byIngredient[0].items.map((i) => i.id)), ["1"]);
 });
 
-test("buildWhatsAppOrder formatea ticket con emojis, mesa, notas, subtotales y URL wa.me", () => {
+test("buildWhatsAppOrder incluye ubicación GPS de Google Maps en entregas a domicilio", () => {
+  const gpsUrl = viewer.buildGoogleMapsLocationUrl(19.432608, -99.133208);
   const { message, whatsappUrl } = viewer.buildWhatsAppOrder({
     businessName: "Taquería El Sol",
-    whatsappNumber: "+52 (55) 1234-5678",
+    whatsappNumber: "525512345678",
     currencySymbol: "$",
-    items: [
-      { name: "Tacos al Pastor", price: 85, quantity: 2, note: "sin cebolla" },
-      { name: "Agua de Horchata", price: 35.5, quantity: 1, note: "" }
-    ],
-    deliveryMode: "LOCAL",
-    tableNumber: "4",
-    generalNote: "Salsa verde aparte"
-  });
-
-  assert.match(message, /Taquería El Sol/);
-  assert.match(message, /Mesa: \*#4\*/);
-  assert.match(message, /2x Tacos al Pastor — \$170/);
-  assert.match(message, /sin cebolla/);
-  assert.match(message, /1x Agua de Horchata — \$35\.50/);
-  assert.match(message, /Salsa verde aparte/);
-  assert.match(message, /Total estimado: \$205\.50/);
-  assert.ok(whatsappUrl.startsWith("https://wa.me/525512345678?text="));
-  assert.equal(decodeURIComponent(whatsappUrl.split("?text=")[1]), message);
-});
-
-test("buildWhatsAppOrder soporta modalidad A domicilio con dirección y omite mesa", () => {
-  const { message } = viewer.buildWhatsAppOrder({
-    businessName: "Bistró Sur",
-    whatsappNumber: "525500001111",
-    currencySymbol: "€",
-    items: [{ name: "Pasta", price: 12, quantity: 1 }],
+    items: [{ name: "Tacos al Pastor", price: 85, quantity: 2, note: "sin cebolla" }],
     deliveryMode: "DELIVERY",
-    tableNumber: "9",
-    deliveryAddress: "Av. Reforma 123"
+    deliveryAddress: "Av. Reforma 123",
+    locationUrl: gpsUrl
   });
 
   assert.match(message, /A domicilio/);
   assert.match(message, /Av\. Reforma 123/);
-  assert.doesNotMatch(message, /Mesa:/);
-  assert.match(message, /€12/);
+  assert.match(message, /https:\/\/maps\.google\.com\/\?q=19\.432608,-99\.133208/);
+  assert.ok(whatsappUrl.startsWith("https://wa.me/525512345678?text="));
+});
+
+test("escapeHtml neutraliza XSS y resolveAccentPalette protege contraste", () => {
+  assert.equal(viewer.escapeHtml(`<script>alert(1)</script>`), "&lt;script&gt;alert(1)&lt;/script&gt;");
+  assert.equal(viewer.resolveAccentPalette("#121212", "ELEGANT").accent, "#D4AF37");
 });

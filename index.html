@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B5E20" />
+  <meta name="description" content="Carta digital interactiva creada con MenúYa: Crea tu Carta QR. Sin anuncios y con pedidos directos por WhatsApp." />
+  <title>MenúYa — Carta Digital</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       Design Tokens Base + 3 Plantillas Dinámicas (CLEAN, ELEGANT, INFORMAL)
+       100% libre de anuncios — MenúYa: Crea tu Carta QR
+       ========================================================================= */
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --surface-elevated: #ffffff;
+      --border: #e5e7eb;
+      --text-primary: #18181b;
+      --text-secondary: #6b7280;
+      --accent: #1b5e20;
+      --on-accent: #ffffff;
+      --accent-soft: rgba(27, 94, 32, 0.12);
+      --badge-bg: rgba(27, 94, 32, 0.12);
+      --badge-text: #1b5e20;
+      --font-title: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius-card: 16px;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-float: 0 10px 28px rgba(15, 23, 42, 0.18);
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
+    }
+
+    body[data-theme="ELEGANT"] {
+      --bg: #121212;
+      --surface: #1b1b1d;
+      --surface-elevated: #232326;
+      --border: rgba(212, 175, 55, 0.28);
+      --text-primary: #f5f1e8;
+      --text-secondary: #b8b2a6;
+      --font-title: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-card: 12px;
+      --shadow-card: none;
+    }
+
+    body[data-theme="CLEAN"] {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --surface-elevated: #ffffff;
+      --border: #e5e7eb;
+      --text-primary: #18181b;
+      --text-secondary: #6b7280;
+      --font-title: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-card: 16px;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    body[data-theme="INFORMAL"] {
+      --bg: #fff8f2;
+      --surface: #ffffff;
+      --surface-elevated: #ffffff;
+      --border: rgba(216, 67, 21, 0.22);
+      --text-primary: #1f1612;
+      --text-secondary: #5c4b42;
+      --font-title: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-card: 20px;
+      --shadow-card: 0 6px 18px rgba(31, 22, 18, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      line-height: 1.45;
+      min-height: 100dvh;
+      padding-bottom: 112px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Demo banner (solo visible en modo demostración) */
+    .demo-banner {
+      background: #fef3c7;
+      color: #78350f;
+      font-size: 12px;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #fde68a;
+    }
+    .demo-theme-switcher {
+      display: flex;
+      gap: 6px;
+    }
+    .demo-theme-btn {
+      border: 1px solid #d97706;
+      background: #ffffff;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .demo-theme-btn.active {
+      background: #92400e;
+      color: #ffffff;
+    }
+
+    /* Header de marca */
+    .brand-header {
+      padding: 24px 16px 16px;
+    }
+
+    body[data-theme="ELEGANT"] .brand-header {
+      text-align: center;
+      padding-top: 30px;
+    }
+
+    body[data-theme="INFORMAL"] .brand-header {
+      padding: 16px;
+    }
+
+    .brand-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    body[data-theme="ELEGANT"] .brand-card {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    body[data-theme="INFORMAL"] .brand-card {
+      background: var(--accent);
+      color: var(--on-accent);
+      padding: 18px;
+      border-radius: 22px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent);
+      overflow: hidden;
+    }
+
+    body[data-theme="INFORMAL"] .brand-logo {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: var(--on-accent);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-title {
+      font-family: var(--font-title);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    body[data-theme="ELEGANT"] .brand-badges {
+      justify-content: center;
+    }
+
+    .mesa-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    body[data-theme="INFORMAL"] .mesa-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: var(--on-accent);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .modes-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    body[data-theme="INFORMAL"] .modes-subtitle {
+      color: var(--on-accent);
+      opacity: 0.9;
+    }
+
+    /* Barra sticky de búsqueda y categorías */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      padding: 10px 16px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cat-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    /* Secciones y platillos */
+    .menu-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .category-section {
+      scroll-margin-top: 122px;
+    }
+
+    .category-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .category-heading h2 {
+      font-family: var(--font-title);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    body[data-theme="CLEAN"] .category-heading h2 {
+      color: var(--text-primary);
+      text-transform: none;
+      letter-spacing: -0.01em;
+      font-size: 19px;
+    }
+
+    .category-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      body[data-theme="INFORMAL"] .items-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .dish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      align-items: center;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    body[data-theme="ELEGANT"] .dish-card {
+      flex-direction: row-reverse;
+      align-items: flex-start;
+    }
+
+    body[data-theme="INFORMAL"] .dish-card {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+      gap: 0;
+    }
+
+    .dish-media {
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    body[data-theme="ELEGANT"] .dish-media {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    body[data-theme="INFORMAL"] .dish-media {
+      width: 100%;
+      height: 168px;
+      border-radius: 0;
+    }
+
+    .dish-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dish-media-placeholder {
+      font-size: 28px;
+      opacity: 0.7;
+    }
+
+    .dish-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    body[data-theme="INFORMAL"] .dish-body {
+      padding: 14px;
+    }
+
+    .dish-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .dish-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      letter-spacing: 0.02em;
+    }
+
+    body[data-theme="INFORMAL"] .dish-tag {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .dish-name {
+      font-family: var(--font-title);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .dish-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .dish-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .dish-price {
+      font-family: var(--font-title);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .add-btn {
+      border: none;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .add-btn:active {
+      transform: scale(0.96);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 6px;
+    }
+
+    .stepper-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+    }
+
+    .stepper-qty {
+      min-width: 18px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Barra flotante del carrito */
+    .floating-cart-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      padding: 0 16px;
+      z-index: 30;
+      pointer-events: none;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .floating-cart-wrap.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .floating-cart-btn {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 688px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: var(--on-accent);
+      box-shadow: var(--shadow-float);
+      font-family: var(--font-body);
+      cursor: pointer;
+    }
+
+    .cart-count-badge {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .cart-bar-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .cart-bar-total {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* Bottom Sheet del carrito */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .cart-sheet {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88dvh;
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      border-radius: 24px 24px 0 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(36px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sheet-header h3 {
+      font-family: var(--font-title);
+      font-size: 19px;
+    }
+
+    .sheet-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .sheet-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-item-row {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cart-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cart-item-name {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .cart-item-subtotal {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .note-input,
+    .field-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .note-input:focus,
+    .field-input:focus {
+      border-color: var(--accent);
+    }
+
+    .mode-section-label {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .sheet-footer {
+      padding: 14px 20px max(18px, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: var(--surface-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 18px;
+      background: var(--whatsapp);
+      color: #062b12;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+      transition: background 0.15s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background: var(--whatsapp-dark);
+      color: #ffffff;
+    }
+
+    .whatsapp-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Estados de carga / vacío / error */
+    .state-panel {
+      text-align: center;
+      padding: 56px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .muted-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 20px 16px 8px;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body data-theme="CLEAN">
+  <div id="demoBanner" class="demo-banner" style="display: none;">
+    <span>Vista interactiva de demostración</span>
+    <div class="demo-theme-switcher" role="group" aria-label="Cambiar plantilla de prueba">
+      <button type="button" class="demo-theme-btn" data-demo-theme="CLEAN">Limpio</button>
+      <button type="button" class="demo-theme-btn" data-demo-theme="ELEGANT">Elegante</button>
+      <button type="button" class="demo-theme-btn" data-demo-theme="INFORMAL">Informal</button>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <div id="appRoot">
+      <div class="state-panel">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Cargando carta digital...</p>
+      </div>
+    </div>
+    <footer class="muted-footer">Carta digital gratuita impulsada por MenúYa • Sin anuncios</footer>
+  </main>
+
+  <!-- Barra flotante del carrito -->
+  <div id="floatingCartWrap" class="floating-cart-wrap" aria-live="polite">
+    <button id="openCartBtn" type="button" class="floating-cart-btn">
+      <span id="cartCountBadge" class="cart-count-badge">0</span>
+      <span class="cart-bar-title">Ver mi pedido</span>
+      <span id="cartTotalBar" class="cart-bar-total">$0</span>
+    </button>
+  </div>
+
+  <!-- Modal Bottom Sheet del carrito + WhatsApp -->
+  <div id="cartBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="cartSheetTitle">
+    <div class="cart-sheet">
+      <div class="sheet-header">
+        <h3 id="cartSheetTitle">Tu pedido</h3>
+        <button id="closeCartBtn" type="button" class="sheet-close-btn" aria-label="Cerrar carrito">&times;</button>
+      </div>
+      <div id="cartSheetBody" class="sheet-body"></div>
+      <div class="sheet-footer">
+        <div class="summary-row">
+          <span>Total estimado</span>
+          <span id="cartSheetTotal">$0</span>
+        </div>
+        <button id="sendWhatsAppBtn" type="button" class="whatsapp-btn">
+          <span>💬</span>
+          <span>Enviar pedido por WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      collection,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    /**
+     * Configuración pública de tu Web App de Firebase (Plan Spark $0).
+     * Reemplaza los valores con los de tu consola de Firebase > Configuración del proyecto > Tus apps (Web).
+     */
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCwER0Fdwl51tjDrP6idGzmRyDZgFfzWbE",
+      authDomain: "menuya-55a6f.firebaseapp.com",
+      projectId: "menuya-55a6f",
+      appId: "1:107719282644:web:709f6618d3f83d37479041"
+    };
+
+    /* === MENUYA_PURE_LOGIC_START === */
+
+    /**
+     * Extrae los parámetros `id`, `mesa`, `tema` y `demo` desde una cadena de consulta URL.
+     *
+     * @param {string} search Cadena `window.location.search` (ej. `"?id=taqueria-sol&mesa=4"`).
+     * @returns {{ businessId: string, tableNumber: string, themeOverride: string, isDemo: boolean }}
+     */
+    function parseMenuQueryParams(search) {
+      const params = new URLSearchParams(search || "");
+      const businessId = (params.get("id") || "").trim();
+      const rawMesa = (params.get("mesa") || "").trim();
+      const tableNumber = /^[0-9A-Za-z-]+$/.test(rawMesa) ? rawMesa : "";
+      const themeOverride = (params.get("tema") || "").trim().toUpperCase();
+      const isDemo = params.get("demo") === "1" || businessId.toLowerCase() === "demo";
+      return { businessId, tableNumber, themeOverride, isDemo };
+    }
+
+    /**
+     * Escapa caracteres HTML potencialmente peligrosos para prevenir XSS al renderizar texto del menú.
+     *
+     * @param {string} value Texto sin escapar.
+     * @returns {string} Texto seguro para insertar en HTML.
+     */
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * Normaliza un color hexadecimal `#RRGGBB` y calcula si el texto sobre él debe ser claro u oscuro.
+     *
+     * @param {string} rawHex Color hexadecimal recibido desde Firestore.
+     * @param {string} themeId Plantilla (`ELEGANT`, `CLEAN`, `INFORMAL`).
+     * @returns {{ accent: string, onAccent: string, accentSoft: string }}
+     */
+    function resolveAccentPalette(rawHex, themeId) {
+      const fallback = themeId === "ELEGANT" ? "#D4AF37" : themeId === "INFORMAL" ? "#D84315" : "#1B5E20";
+      const candidate = typeof rawHex === "string" ? rawHex.trim() : "";
+      const hex = /^#[0-9A-Fa-f]{6}$/.test(candidate) ? candidate.toUpperCase() : fallback;
+
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+      // En plantilla oscura ELEGANTE, evita acentos demasiado oscuros sobre #121212.
+      if (themeId === "ELEGANT" && luminance < 0.22) {
+        return {
+          accent: "#D4AF37",
+          onAccent: "#18181B",
+          accentSoft: "rgba(212, 175, 55, 0.16)"
+        };
+      }
+
+      const onAccent = luminance > 0.56 ? "#18181B" : "#FFFFFF";
+      const accentSoft = `rgba(${r}, ${g}, ${b}, 0.14)`;
+      return { accent: hex, onAccent, accentSoft };
+    }
+
+    /**
+     * Formatea un precio numérico con el símbolo monetario del negocio.
+     *
+     * @param {string} currencySymbol Símbolo monetario (ej. "$", "€", "S/").
+     * @param {number} amount Cantidad numérica.
+     * @returns {string} Precio formateado (ej. "$85" o "$85.50").
+     */
+    function formatCurrency(currencySymbol, amount) {
+      const symbol = (currencySymbol || "$").trim();
+      const num = Number(amount) || 0;
+      const formatted = Number.isInteger(num) ? String(num) : num.toFixed(2);
+      return `${symbol}${formatted}`;
+    }
+
+    /**
+     * Convierte una cadena Base64 WebP en un Data URI válido para etiquetas `<img>`.
+     *
+     * @param {string|null|undefined} base64 Cadena Base64 pura o con prefijo `data:image/`.
+     * @returns {string} Data URI lista para `src`, o cadena vacía si no hay imagen.
+     */
+    function toWebpDataUri(base64) {
+      if (!base64 || typeof base64 !== "string") return "";
+      const cleaned = base64.trim();
+      if (!cleaned) return "";
+      if (cleaned.startsWith("data:image/")) return cleaned;
+      return `data:image/webp;base64,${cleaned}`;
+    }
+
+    /**
+     * Filtra automáticamente los platillos agotados (`isAvailable === false`) y agrupa los
+     * disponibles por categoría respetando `sortOrder` y un término de búsqueda opcional.
+     *
+     * @param {Array<{id: string, name: string, sortOrder: number}>} categories Categorías del menú.
+     * @param {Array<{id: string, categoryId: string, name: string, description?: string, price: number, isAvailable: boolean, tags?: string[]}>} items Platillos descargados de Firestore.
+     * @param {string} [searchQuery=""] Texto de filtrado opcional.
+     * @returns {Array<{ category: object, items: Array<object> }>} Grupos visibles con al menos un platillo disponible.
+     */
+    function filterAndGroupAvailableItems(categories, items, searchQuery = "") {
+      const query = (searchQuery || "").trim().toLowerCase();
+      const availableItems = (items || []).filter((item) => item && item.isAvailable !== false);
+      const sortedCategories = [...(categories || [])].sort(
+        (a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)
+      );
+
+      return sortedCategories
+        .map((category) => {
+          const matched = availableItems
+            .filter((item) => item.categoryId === category.id)
+            .filter((item) => {
+              if (!query) return true;
+              const haystack = [
+                item.name || "",
+                item.description || "",
+                ...(Array.isArray(item.tags) ? item.tags : [])
+              ]
+                .join(" ")
+                .toLowerCase();
+              return haystack.includes(query);
+            })
+            .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "es"));
+
+          return { category, items: matched };
+        })
+        .filter((group) => group.items.length > 0);
+    }
+
+    /**
+     * Calcula la cantidad total de artículos y el importe total del carrito.
+     *
+     * @param {Array<{ price: number, quantity: number }>} cartEntries Entradas activas en el carrito.
+     * @returns {{ totalItems: number, totalAmount: number }}
+     */
+    function calculateCartTotals(cartEntries) {
+      return (cartEntries || []).reduce(
+        (acc, entry) => {
+          const qty = Math.max(0, Number(entry.quantity) || 0);
+          const price = Math.max(0, Number(entry.price) || 0);
+          acc.totalItems += qty;
+          acc.totalAmount += qty * price;
+          return acc;
+        },
+        { totalItems: 0, totalAmount: 0 }
+      );
+    }
+
+    /**
+     * Devuelve la etiqueta legible con emoji para una modalidad de entrega.
+     *
+     * @param {string} mode Código de modalidad (`LOCAL`, `PICKUP`, `DELIVERY`).
+     * @returns {string} Etiqueta amigable para UI y ticket WhatsApp.
+     */
+    function getDeliveryModeLabel(mode) {
+      switch (mode) {
+        case "LOCAL":
+          return "🍽️ En mesa";
+        case "PICKUP":
+          return "🛍️ Para llevar";
+        case "DELIVERY":
+          return "🛵 A domicilio";
+        default:
+          return "🍽️ En mesa";
+      }
+    }
+
+    /**
+     * Formatea el ticket del pedido con emojis, subtotales, notas y número de mesa, y genera
+     * el enlace directo `https://wa.me/{whatsappNumber}?text={mensajeCodificado}`.
+     *
+     * @param {object} params Parámetros del pedido.
+     * @param {string} params.businessName Nombre del negocio.
+     * @param {string} params.whatsappNumber Número de WhatsApp del negocio.
+     * @param {string} params.currencySymbol Símbolo monetario.
+     * @param {Array<{ name: string, price: number, quantity: number, note?: string }>} params.items Artículos del carrito.
+     * @param {string} params.deliveryMode Modalidad (`LOCAL`, `PICKUP`, `DELIVERY`).
+     * @param {string} [params.tableNumber=""] Número de mesa (si viene en QR o capturado).
+     * @param {string} [params.deliveryAddress=""] Dirección si la modalidad es `DELIVERY`.
+     * @param {string} [params.generalNote=""] Comentario general del pedido.
+     * @returns {{ message: string, whatsappUrl: string }}
+     */
+    function buildWhatsAppOrder({
+      businessName,
+      whatsappNumber,
+      currencySymbol,
+      items,
+      deliveryMode,
+      tableNumber = "",
+      deliveryAddress = "",
+      generalNote = ""
+    }) {
+      const cleanPhone = String(whatsappNumber || "").replace(/\D+/g, "");
+      const { totalAmount } = calculateCartTotals(items);
+      const lines = [
+        `🍽️ *Nuevo pedido — ${businessName || "Carta Digital"}*`,
+        `📦 Modalidad: *${getDeliveryModeLabel(deliveryMode)}*`
+      ];
+
+      if (deliveryMode === "LOCAL" && String(tableNumber || "").trim()) {
+        lines.push(`🪑 Mesa: *#${String(tableNumber).trim()}*`);
+      }
+      if (deliveryMode === "DELIVERY" && String(deliveryAddress || "").trim()) {
+        lines.push(`📍 Dirección: ${String(deliveryAddress).trim()}`);
+      }
+
+      lines.push("", "🧾 *Detalle del pedido:*");
+      (items || []).forEach((item) => {
+        const subtotal = (Number(item.price) || 0) * (Number(item.quantity) || 0);
+        lines.push(`• ${item.quantity}x ${item.name} — ${formatCurrency(currencySymbol, subtotal)}`);
+        if (item.note && item.note.trim()) {
+          lines.push(`   📝 _Nota: ${item.note.trim()}_`);
+        }
+      });
+
+      if (generalNote && generalNote.trim()) {
+        lines.push("", `💬 *Nota general:* ${generalNote.trim()}`);
+      }
+
+      lines.push(
+        "",
+        `💰 *Total estimado: ${formatCurrency(currencySymbol, totalAmount)}*`,
+        "✨ _Enviado desde MenúYa QR_"
+      );
+
+      const message = lines.join("\n");
+      const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+      return { message, whatsappUrl };
+    }
+
+    /* === MENUYA_PURE_LOGIC_END === */
+
+    // Datos realistas para el modo demostración interactiva (?demo=1 o sin FIREBASE_CONFIG)
+    const DEMO_MENU_DATA = {
+      profile: {
+        id: "taqueria-el-sol",
+        name: "Taquería El Sol",
+        whatsappNumber: "527299438560",
+        currencySymbol: "$",
+        logoBase64: null,
+        themeId: "CLEAN",
+        primaryColorHex: "#1B5E20",
+        deliveryModes: ["LOCAL", "PICKUP", "DELIVERY"],
+        categories: [
+          { id: "cat-tacos", name: "Tacos", sortOrder: 0 },
+          { id: "cat-bebidas", name: "Bebidas", sortOrder: 1 },
+          { id: "cat-postres", name: "Postres", sortOrder: 2 }
+        ]
+      },
+      items: [
+        {
+          id: "item-pastor",
+          categoryId: "cat-tacos",
+          name: "Tacos al Pastor (Orden de 3)",
+          description: "Carne adobada al trompo con piña asada, cilantro fresco y cebolla.",
+          price: 85,
+          isAvailable: true,
+          tags: ["Nuevo", "Picante"]
+        },
+        {
+          id: "item-barbacoa",
+          categoryId: "cat-tacos",
+          name: "Tacos de Barbacoa",
+          description: "Suave carne cocida a fuego lento servida con consomé de la casa.",
+          price: 95,
+          isAvailable: true,
+          tags: ["Promo"]
+        },
+        {
+          id: "item-carnitas",
+          categoryId: "cat-tacos",
+          name: "Tacos de Carnitas (Agotado)",
+          description: "Este platillo está marcado como agotado y se oculta automáticamente.",
+          price: 90,
+          isAvailable: false,
+          tags: []
+        },
+        {
+          id: "item-horchata",
+          categoryId: "cat-bebidas",
+          name: "Agua de Horchata 500 ml",
+          description: "Preparada al día con arroz tostado, canela y toque de vainilla.",
+          price: 35,
+          isAvailable: true,
+          tags: ["Fresco"]
+        },
+        {
+          id: "item-flan",
+          categoryId: "cat-postres",
+          name: "Flan Napolitano Casero",
+          description: "Cremoso con caramelo artesanal de piloncillo.",
+          price: 55,
+          isAvailable: true,
+          tags: ["Especial"]
+        }
+      ]
+    };
+
+    const state = {
+      profile: null,
+      items: [],
+      searchQuery: "",
+      activeCategoryId: "",
+      /** @type {Map<string, { item: object, quantity: number, note: string }>} */
+      cart: new Map(),
+      selectedDeliveryMode: "LOCAL",
+      tableNumber: "",
+      deliveryAddress: "",
+      generalNote: "",
+      isDemoMode: false
+    };
+
+    const appRoot = document.getElementById("appRoot");
+    const demoBanner = document.getElementById("demoBanner");
+    const floatingCartWrap = document.getElementById("floatingCartWrap");
+    const cartCountBadge = document.getElementById("cartCountBadge");
+    const cartTotalBar = document.getElementById("cartTotalBar");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    const cartSheetBody = document.getElementById("cartSheetBody");
+    const cartSheetTotal = document.getElementById("cartSheetTotal");
+    const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+
+    function isFirebaseConfigured() {
+      return (
+        FIREBASE_CONFIG.projectId &&
+        !FIREBASE_CONFIG.projectId.startsWith("TU_") &&
+        FIREBASE_CONFIG.apiKey &&
+        !FIREBASE_CONFIG.apiKey.startsWith("TU_")
+      );
+    }
+
+    function applyTheme(themeId, primaryColorHex) {
+      const safeTheme = ["ELEGANT", "CLEAN", "INFORMAL"].includes(themeId) ? themeId : "CLEAN";
+      document.body.dataset.theme = safeTheme;
+
+      const palette = resolveAccentPalette(primaryColorHex, safeTheme);
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty("--accent", palette.accent);
+      rootStyle.setProperty("--on-accent", palette.onAccent);
+      rootStyle.setProperty("--accent-soft", palette.accentSoft);
+      rootStyle.setProperty("--badge-bg", palette.accentSoft);
+      rootStyle.setProperty("--badge-text", palette.accent);
+
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        themeMeta.setAttribute("content", safeTheme === "ELEGANT" ? "#121212" : palette.accent);
+      }
+
+      document.querySelectorAll(".demo-theme-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.demoTheme === safeTheme);
+      });
+    }
+
+    function renderErrorState(title, message, showDemoCta = false) {
+      appRoot.innerHTML = `
+        <div class="state-panel">
+          <div style="font-size: 42px;">🍽️</div>
+          <h1 style="font-family: var(--font-title); font-size: 22px;">${escapeHtml(title)}</h1>
+          <p style="color: var(--text-secondary); max-width: 380px; font-size: 14px;">${escapeHtml(message)}</p>
+          ${showDemoCta ? `<a href="?demo=1&mesa=4" class="add-btn" style="text-decoration: none; margin-top: 8px;">Ver carta de demostración</a>` : ""}
+        </div>
+      `;
+    }
+
+    function renderMenu() {
+      const profile = state.profile;
+      if (!profile) return;
+
+      document.title = `${profile.name} — Carta Digital`;
+      const groups = filterAndGroupAvailableItems(
+        profile.categories || [],
+        state.items,
+        state.searchQuery
+      );
+
+      if (!state.activeCategoryId && groups.length > 0) {
+        state.activeCategoryId = groups[0].category.id;
+      }
+
+      const logoUri = toWebpDataUri(profile.logoBase64);
+      const modesSummary = (profile.deliveryModes || ["LOCAL"])
+        .map((m) => getDeliveryModeLabel(m))
+        .join(" • ");
+
+      const categoryPillsHtml = groups
+        .map(
+          (g) => `
+          <button
+            type="button"
+            class="cat-pill ${g.category.id === state.activeCategoryId ? "active" : ""}"
+            data-jump-category="${escapeHtml(g.category.id)}"
+          >${escapeHtml(g.category.name)}</button>
+        `
+        )
+        .join("");
+
+      const sectionsHtml =
+        groups.length === 0
+          ? `
+          <div class="state-panel">
+            <p style="color: var(--text-secondary);">No encontramos platillos disponibles con esa búsqueda.</p>
+          </div>
+        `
+          : groups
+              .map(
+                (group) => `
+              <section class="category-section" id="cat-${escapeHtml(group.category.id)}">
+                <div class="category-heading">
+                  <h2>${escapeHtml(group.category.name)}</h2>
+                  <div class="category-rule"></div>
+                </div>
+                <div class="items-grid">
+                  ${group.items.map((item) => renderDishCardHtml(item, profile.currencySymbol)).join("")}
+                </div>
+              </section>
+            `
+              )
+              .join("");
+
+      appRoot.innerHTML = `
+        <header class="brand-header">
+          <div class="brand-card">
+            <div class="brand-logo" aria-hidden="true">
+              ${logoUri ? `<img src="${escapeHtml(logoUri)}" alt="${escapeHtml(profile.name)}" />` : escapeHtml((profile.name || "M").charAt(0).toUpperCase())}
+            </div>
+            <div class="brand-meta">
+              <h1 class="brand-title">${escapeHtml(profile.name)}</h1>
+              <div class="brand-badges">
+                ${state.tableNumber ? `<span class="mesa-pill">🪑 Mesa ${escapeHtml(state.tableNumber)}</span>` : ""}
+                <span class="modes-subtitle">${escapeHtml(modesSummary)}</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <nav class="sticky-nav" aria-label="Navegación de categorías">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="menuSearchInput"
+              class="search-input"
+              type="search"
+              placeholder="Buscar platillo o ingrediente..."
+              value="${escapeHtml(state.searchQuery)}"
+              aria-label="Buscar platillo"
+            />
+          </div>
+          <div class="category-pills">${categoryPillsHtml}</div>
+        </nav>
+
+        <div class="menu-content">${sectionsHtml}</div>
+      `;
+
+      const searchInput = document.getElementById("menuSearchInput");
+      if (searchInput) {
+        searchInput.addEventListener("input", (event) => {
+          state.searchQuery = event.target.value;
+          const cursorPos = event.target.selectionStart;
+          renderMenu();
+          const refreshed = document.getElementById("menuSearchInput");
+          if (refreshed) {
+            refreshed.focus();
+            if (cursorPos != null) refreshed.setSelectionRange(cursorPos, cursorPos);
+          }
+        });
+      }
+
+      appRoot.querySelectorAll("[data-jump-category]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const catId = btn.dataset.jumpCategory;
+          state.activeCategoryId = catId;
+          appRoot.querySelectorAll(".cat-pill").forEach((pill) => {
+            pill.classList.toggle("active", pill.dataset.jumpCategory === catId);
+          });
+          const target = document.getElementById(`cat-${catId}`);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      appRoot.querySelectorAll("[data-add-item]").forEach((btn) => {
+        btn.addEventListener("click", () => updateCartQuantity(btn.dataset.addItem, 1));
+      });
+      appRoot.querySelectorAll("[data-dec-item]").forEach((btn) => {
+        btn.addEventListener("click", () => updateCartQuantity(btn.dataset.decItem, -1));
+      });
+
+      renderFloatingCartBar();
+    }
+
+    function renderDishCardHtml(item, currencySymbol) {
+      const imgUri = toWebpDataUri(item.imageBase64);
+      const cartEntry = state.cart.get(item.id);
+      const qty = cartEntry ? cartEntry.quantity : 0;
+      const tags = Array.isArray(item.tags) ? item.tags.slice(0, 3) : [];
+
+      const actionHtml =
+        qty > 0
+          ? `
+          <div class="stepper" aria-label="Cantidad de ${escapeHtml(item.name)}">
+            <button type="button" class="stepper-btn" data-dec-item="${escapeHtml(item.id)}" aria-label="Quitar uno">−</button>
+            <span class="stepper-qty">${qty}</span>
+            <button type="button" class="stepper-btn" data-add-item="${escapeHtml(item.id)}" aria-label="Agregar uno">+</button>
+          </div>
+        `
+          : `<button type="button" class="add-btn" data-add-item="${escapeHtml(item.id)}">+ Agregar</button>`;
+
+      return `
+        <article class="dish-card">
+          <div class="dish-media">
+            ${
+              imgUri
+                ? `<img src="${escapeHtml(imgUri)}" alt="${escapeHtml(item.name)}" loading="lazy" />`
+                : `<span class="dish-media-placeholder" aria-hidden="true">🍽️</span>`
+            }
+          </div>
+          <div class="dish-body">
+            ${
+              tags.length > 0
+                ? `<div class="dish-tags">${tags
+                    .map((tag) => `<span class="dish-tag">${escapeHtml(tag)}</span>`)
+                    .join("")}</div>`
+                : ""
+            }
+            <h3 class="dish-name">${escapeHtml(item.name)}</h3>
+            ${item.description ? `<p class="dish-desc">${escapeHtml(item.description)}</p>` : ""}
+            <div class="dish-footer">
+              <span class="dish-price">${escapeHtml(formatCurrency(currencySymbol, item.price))}</span>
+              ${actionHtml}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function updateCartQuantity(itemId, delta) {
+      const item = state.items.find((entry) => entry.id === itemId && entry.isAvailable !== false);
+      if (!item) return;
+
+      const existing = state.cart.get(itemId);
+      const nextQty = (existing ? existing.quantity : 0) + delta;
+      if (nextQty <= 0) {
+        state.cart.delete(itemId);
+      } else {
+        state.cart.set(itemId, {
+          item,
+          quantity: nextQty,
+          note: existing ? existing.note : ""
+        });
+      }
+
+      renderMenu();
+      if (cartBackdrop.classList.contains("open")) {
+        renderCartSheet();
+      }
+    }
+
+    function getCartEntriesArray() {
+      return Array.from(state.cart.values()).map(({ item, quantity, note }) => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        quantity,
+        note
+      }));
+    }
+
+    function renderFloatingCartBar() {
+      const entries = getCartEntriesArray();
+      const { totalItems, totalAmount } = calculateCartTotals(entries);
+      const currency = state.profile?.currencySymbol || "$";
+
+      cartCountBadge.textContent = totalItems === 1 ? "1 producto" : `${totalItems} productos`;
+      cartTotalBar.textContent = formatCurrency(currency, totalAmount);
+      floatingCartWrap.classList.toggle("visible", totalItems > 0);
+    }
+
+    function renderCartSheet() {
+      const entries = getCartEntriesArray();
+      const profile = state.profile;
+      const currency = profile?.currencySymbol || "$";
+      const { totalItems, totalAmount } = calculateCartTotals(entries);
+
+      if (totalItems === 0) {
+        closeCartSheet();
+        return;
+      }
+
+      const enabledModes =
+        Array.isArray(profile?.deliveryModes) && profile.deliveryModes.length > 0
+          ? profile.deliveryModes
+          : ["LOCAL", "PICKUP"];
+
+      if (!enabledModes.includes(state.selectedDeliveryMode)) {
+        state.selectedDeliveryMode = enabledModes[0];
+      }
+
+      const itemsHtml = entries
+        .map(
+          (entry) => `
+          <div class="cart-item-row">
+            <div class="cart-item-top">
+              <div>
+                <div class="cart-item-name">${escapeHtml(entry.name)}</div>
+                <div class="cart-item-subtotal">${escapeHtml(formatCurrency(currency, entry.price * entry.quantity))}</div>
+              </div>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" data-sheet-dec="${escapeHtml(entry.id)}" aria-label="Quitar uno">−</button>
+                <span class="stepper-qty">${entry.quantity}</span>
+                <button type="button" class="stepper-btn" data-sheet-inc="${escapeHtml(entry.id)}" aria-label="Agregar uno">+</button>
+              </div>
+            </div>
+            <input
+              type="text"
+              class="note-input"
+              data-item-note="${escapeHtml(entry.id)}"
+              placeholder="Nota opcional (ej. sin cebolla, salsa aparte)"
+              value="${escapeHtml(entry.note)}"
+              maxlength="120"
+            />
+          </div>
+        `
+        )
+        .join("");
+
+      const modesHtml = enabledModes
+        .map(
+          (mode) => `
+          <button
+            type="button"
+            class="mode-pill ${mode === state.selectedDeliveryMode ? "active" : ""}"
+            data-select-mode="${escapeHtml(mode)}"
+          >${escapeHtml(getDeliveryModeLabel(mode))}</button>
+        `
+        )
+        .join("");
+
+      const extraFieldHtml =
+        state.selectedDeliveryMode === "LOCAL"
+          ? `
+          <div>
+            <label class="mode-section-label" for="sheetTableInput">Número de mesa</label>
+            <input
+              id="sheetTableInput"
+              class="field-input"
+              type="text"
+              placeholder="Ej. 4 (opcional si no viene en el QR)"
+              value="${escapeHtml(state.tableNumber)}"
+              maxlength="12"
+            />
+          </div>
+        `
+          : state.selectedDeliveryMode === "DELIVERY"
+          ? `
+          <div>
+            <label class="mode-section-label" for="sheetAddressInput">Dirección de entrega</label>
+            <input
+              id="sheetAddressInput"
+              class="field-input"
+              type="text"
+              placeholder="Calle, número y referencias"
+              value="${escapeHtml(state.deliveryAddress)}"
+              maxlength="180"
+            />
+          </div>
+        `
+          : "";
+
+      cartSheetBody.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          ${itemsHtml}
+        </div>
+
+        <div>
+          <span class="mode-section-label">Modalidad de entrega</span>
+          <div class="mode-pills">${modesHtml}</div>
+        </div>
+
+        ${extraFieldHtml}
+
+        <div>
+          <label class="mode-section-label" for="sheetGeneralNote">Nota general del pedido (opcional)</label>
+          <input
+            id="sheetGeneralNote"
+            class="field-input"
+            type="text"
+            placeholder="Ej. traer servilletas, pagaré con tarjeta"
+            value="${escapeHtml(state.generalNote)}"
+            maxlength="180"
+          />
+        </div>
+      `;
+
+      cartSheetTotal.textContent = formatCurrency(currency, totalAmount);
+      sendWhatsAppBtn.disabled = !profile?.whatsappNumber;
+
+      cartSheetBody.querySelectorAll("[data-sheet-inc]").forEach((btn) => {
+        btn.addEventListener("click", () => updateCartQuantity(btn.dataset.sheetInc, 1));
+      });
+      cartSheetBody.querySelectorAll("[data-sheet-dec]").forEach((btn) => {
+        btn.addEventListener("click", () => updateCartQuantity(btn.dataset.sheetDec, -1));
+      });
+      cartSheetBody.querySelectorAll("[data-item-note]").forEach((input) => {
+        input.addEventListener("input", () => {
+          const entry = state.cart.get(input.dataset.itemNote);
+          if (entry) entry.note = input.value;
+        });
+      });
+      cartSheetBody.querySelectorAll("[data-select-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedDeliveryMode = btn.dataset.selectMode;
+          renderCartSheet();
+        });
+      });
+
+      const tableInput = document.getElementById("sheetTableInput");
+      if (tableInput) {
+        tableInput.addEventListener("input", () => {
+          state.tableNumber = tableInput.value.trim();
+        });
+      }
+      const addressInput = document.getElementById("sheetAddressInput");
+      if (addressInput) {
+        addressInput.addEventListener("input", () => {
+          state.deliveryAddress = addressInput.value;
+        });
+      }
+      const generalNoteInput = document.getElementById("sheetGeneralNote");
+      if (generalNoteInput) {
+        generalNoteInput.addEventListener("input", () => {
+          state.generalNote = generalNoteInput.value;
+        });
+      }
+    }
+
+    function openCartSheet() {
+      renderCartSheet();
+      cartBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCartSheet() {
+      cartBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    openCartBtn.addEventListener("click", openCartSheet);
+    closeCartBtn.addEventListener("click", closeCartSheet);
+    cartBackdrop.addEventListener("click", (event) => {
+      if (event.target === cartBackdrop) closeCartSheet();
+    });
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && cartBackdrop.classList.contains("open")) {
+        closeCartSheet();
+      }
+    });
+
+    sendWhatsAppBtn.addEventListener("click", () => {
+      const profile = state.profile;
+      const entries = getCartEntriesArray();
+      if (!profile || entries.length === 0) return;
+
+      const { whatsappUrl } = buildWhatsAppOrder({
+        businessName: profile.name,
+        whatsappNumber: profile.whatsappNumber,
+        currencySymbol: profile.currencySymbol,
+        items: entries,
+        deliveryMode: state.selectedDeliveryMode,
+        tableNumber: state.tableNumber,
+        deliveryAddress: state.deliveryAddress,
+        generalNote: state.generalNote
+      });
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+
+    document.querySelectorAll(".demo-theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!state.profile) return;
+        const selectedTheme = btn.dataset.demoTheme;
+        state.profile.themeId = selectedTheme;
+        const defaultAccent =
+          selectedTheme === "ELEGANT"
+            ? "#D4AF37"
+            : selectedTheme === "INFORMAL"
+            ? "#D84315"
+            : "#1B5E20";
+        state.profile.primaryColorHex = defaultAccent;
+        applyTheme(selectedTheme, defaultAccent);
+      });
+    });
+
+    async function loadMenuFromFirestore(businessSlug) {
+      const app = initializeApp(FIREBASE_CONFIG);
+      const db = getFirestore(app);
+
+      const menuRef = doc(db, "menus", businessSlug);
+      const menuSnap = await getDoc(menuRef);
+      if (!menuSnap.exists()) {
+        return null;
+      }
+
+      const itemsSnap = await getDocs(collection(db, "menus", businessSlug, "items"));
+      const items = itemsSnap.docs.map((itemDoc) => ({
+        id: itemDoc.id,
+        ...itemDoc.data()
+      }));
+
+      return {
+        profile: { id: menuSnap.id, ...menuSnap.data() },
+        items
+      };
+    }
+
+    async function bootstrap() {
+      const { businessId, tableNumber, themeOverride, isDemo } = parseMenuQueryParams(
+        window.location.search
+      );
+      state.tableNumber = tableNumber;
+      if (tableNumber) {
+        state.selectedDeliveryMode = "LOCAL";
+      }
+
+      if (isDemo || (!businessId && !isFirebaseConfigured())) {
+        state.isDemoMode = true;
+        state.profile = structuredClone(DEMO_MENU_DATA.profile);
+        state.items = structuredClone(DEMO_MENU_DATA.items);
+        if (themeOverride) state.profile.themeId = themeOverride;
+        demoBanner.style.display = "flex";
+        applyTheme(state.profile.themeId, state.profile.primaryColorHex);
+        renderMenu();
+        return;
+      }
+
+      if (!businessId) {
+        renderErrorState(
+          "Escanea el código QR del restaurante",
+          "Abre este visor utilizando el enlace ?id=tu-negocio generado desde la app MenúYa.",
+          true
+        );
+        return;
+      }
+
+      if (!isFirebaseConfigured()) {
+        renderErrorState(
+          "Falta configurar Firebase Web",
+          "Reemplaza FIREBASE_CONFIG dentro de index.html con los datos de tu proyecto de Firebase para leer cartas en vivo.",
+          true
+        );
+        return;
+      }
+
+      try {
+        const loaded = await loadMenuFromFirestore(businessId);
+        if (!loaded) {
+          renderErrorState(
+            "Carta no encontrada",
+            `No encontramos una carta publicada para "${businessId}". Verifica que haya sido publicada desde la app MenúYa.`,
+            false
+          );
+          return;
+        }
+
+        state.profile = loaded.profile;
+        state.items = loaded.items;
+        const resolvedTheme = themeOverride || state.profile.themeId || "CLEAN";
+        applyTheme(resolvedTheme, state.profile.primaryColorHex);
+        renderMenu();
+      } catch (error) {
+        console.error("Error cargando carta desde Firestore:", error);
+        renderErrorState(
+          "No se pudo cargar la carta",
+          "Verifica tu conexión a internet e intenta recargar la página.",
+          false
+        );
+      }
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>

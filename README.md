@@ -1,23 +1,38 @@
 # MenúYa Web — Visor de Cartas Digitales QR
 
-Visor web estático **100% libre de anuncios** para **MenúYa: Crea tu Carta QR**, diseñado para hospedarse gratis ($0) en **GitHub Pages** o **Cloudflare Pages** leyendo directamente desde Cloud Firestore.
+Visor web estático **100% libre de anuncios** para las cartas digitales creadas con la aplicación Android **MenúYa: Crea tu Carta QR** (`com.giorey.menuya.qr`).
+
+## URL Pública (GitHub Pages)
+
+```text
+https://giorey.github.io/MenuYaWeb/?id={businessSlug}
+```
+
+Con número de mesa desde un QR de mesa:
+
+```text
+https://giorey.github.io/MenuYaWeb/?id={businessSlug}&mesa=4
+```
+
+Modo demostración interactivo (con 15 platillos para probar paginación):
+
+```text
+https://giorey.github.io/MenuYaWeb/?demo=1&mesa=4
+```
 
 ## Características
-- **Autocontenido:** un único archivo `index.html` (HTML5 + CSS3 + JS Vanilla + Firebase JS SDK v10 por CDN).
-- **Vista Single del Producto + Ingredientes:** al tocar cualquier tarjeta se abre la ficha completa con fotografía grande, lista de ingredientes, cantidad y notas para cocina.
-- **Zoom en Imágenes:** lightbox fullscreen con controles `+`/`−`/`1:1`, doble toque y gesto *pinch-to-zoom* táctil en fotos de platillos y logotipo.
-- **Personalización de Colores y Estilo:** selector interactivo (`🎨 Colores`) con paleta libre y plantillas `Limpio`, `Elegante` e `Informal`.
-- **Detección Automática de Modalidad:** identifica automáticamente si es **En mesa** (`?mesa=N`), **En sucursal** o **A domicilio** (`?modo=domicilio`).
-- **Ubicación GPS en Pedidos a Domicilio:** solicita la ubicación del cliente (`Geolocation API`) y adjunta el enlace directo de **Google Maps** en el ticket de WhatsApp.
-- **Carrito Flotante Completo:** opción para **vaciar el carrito por completo**, notas por platillo y envío directo a `https://wa.me/{whatsappNumber}?text=...`.
 
-## Publicar en GitHub Pages
-1. Entra a **Settings → Pages** en este repositorio (`GioRey/MenuYaWeb`).
-2. En **Source**, elige **Deploy from a branch**.
-3. Selecciona la rama **`main`** y carpeta **`/ (root)`** y guarda.
-4. Tu visor quedará activo en `https://giorey.github.io/MenuYaWeb/`.
+- **Estilo Informal en temas Claro y Oscuro:** Renderiza el diseño Informal (fotos protagonistas, tarjetas suaves y botones rápidos) respetando el tema (**Claro** u **Oscuro**) y el **color de acento** configurados exclusivamente desde la aplicación Android MenúYa.
+- **Carga asíncrona con "Cargar más":** Descarga los platillos desde Cloud Firestore en lotes progresivos (`orderBy` + `limit` + `startAfter`, 12 platillos por lote) sin requerir índices compuestos y con botón **Cargar más platillos** para cartas extensas.
+- **Zoom interactivo en imágenes:** Lightbox a pantalla completa para ampliar fotos de platillos y logo (botones `+`/`−`/`1:1`, doble toque, pellizco táctil y arrastre).
+- **Vista de detalle del platillo (Single):** Al tocar cualquier tarjeta se abre la ficha individual con foto ampliable, descripción completa, lista de **ingredientes**, cantidad y nota para cocina.
+- **Carrito flotante con vaciado rápido:** Permite sumar/restar cantidades, agregar notas por producto y vaciar todo el carrito con un toque.
+- **Autodetección de modalidad:** Detecta automáticamente si es **En mesa** (al leer `&mesa=`), **En sucursal** o **A domicilio**.
+- **Dirección automática por GPS (calle, número y entre calles):** En envíos a domicilio obtiene coordenadas GPS, consulta de forma gratuita OpenStreetMap Nominatim + Overpass API para sugerir **calle, número, colonia y entre qué calles se encuentra**, y adjunta el enlace directo de **Google Maps** al pedido por WhatsApp.
+- **Cero costos ($0) y cero anuncios:** HTML5 + CSS3 + JS Vanilla + Firebase JS SDK v10 por CDN.
 
 ## Pruebas automatizadas
+
 ```bash
 node --test web-tests/menu-viewer.test.mjs
 ```

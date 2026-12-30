@@ -22,6 +22,7 @@ https://giorey.github.io/MenuYaWeb/?demo=1&mesa=4
 
 ## Características
 
+- **Landing Page Single-Page en la raíz (`/`):** Cuando alguien entra sin `?id=` (por ejemplo desde Google Play o redes sociales), muestra una página de presentación modular (`landing.js` + `landing.css` + `assets/*.webp`) con los 3 pasos de uso, galería de 5 capturas reales con zoom, beneficios, botón **Probar menú demo** y enlace directo a **Google Play Store** (`com.giorey.menuya.qr`). Los clientes que escanean un QR (`?id=...`) van directo a la carta sin descargar los recursos de la landing.
 - **Estilo Informal en temas Claro y Oscuro:** Renderiza el diseño Informal (fotos protagonistas, tarjetas suaves y botones rápidos) respetando el tema (**Claro** u **Oscuro**) y el **color de acento** configurados exclusivamente desde la aplicación Android MenúYa.
 - **Ubicación del negocio con navegación en 1 clic:** Muestra la dirección física del establecimiento en la cabecera con un botón **Cómo llegar ↗** que abre directamente Google Maps/Waze/Apple Maps (ya sea desde el enlace guardado o generando búsqueda por dirección).
 - **Carga asíncrona con "Cargar más":** Descarga los platillos desde Cloud Firestore en lotes progresivos (`orderBy` + `limit` + `startAfter`, 12 platillos por lote) sin requerir índices compuestos y con botón **Cargar más platillos** para cartas extensas.

@@ -176,6 +176,85 @@
       font-weight: 600;
     }
 
+    /* Tarjeta clickable de ubicación del negocio ("Cómo llegar") */
+    .business-location-card {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .business-location-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .business-location-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .business-location-pin {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 16px;
+    }
+
+    .business-location-text {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .business-location-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .business-location-addr {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .business-location-cta {
+      flex-shrink: 0;
+      background: var(--accent);
+      color: var(--on-accent);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
     /* Barra sticky de búsqueda y categorías */
     .sticky-nav {
       position: sticky;
@@ -1168,6 +1247,28 @@
     }
 
     /**
+     * Resuelve el enlace seguro (`http://` o `https://`) para navegar hacia el establecimiento.
+     *
+     * Prioriza `locationUrl` si es un enlace HTTP/HTTPS válido; si solo existe `address`,
+     * construye una búsqueda directa en Google Maps. Bloquea esquemas inseguros como `javascript:`.
+     *
+     * @param {string} address Dirección física del negocio.
+     * @param {string} locationUrl Enlace directo de mapa (Google Maps, Waze, etc.).
+     * @returns {string} URL segura para abrir navegación o cadena vacía si no hay ubicación.
+     */
+    function resolveBusinessNavigationUrl(address, locationUrl) {
+      const rawUrl = String(locationUrl || "").trim();
+      if (rawUrl && /^https?:\/\/\S+$/i.test(rawUrl)) {
+        return rawUrl;
+      }
+      const rawAddr = String(address || "").trim();
+      if (rawAddr) {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(rawAddr)}`;
+      }
+      return "";
+    }
+
+    /**
      * Normaliza un nombre de calle para comparaciones insensibles a acentos y mayúsculas.
      *
      * @param {string} name Nombre de calle.
@@ -1501,6 +1602,8 @@
         whatsappNumber: "525512345678",
         currencySymbol: "$",
         logoBase64: null,
+        address: "Av. Juárez #245, Col. Centro, CDMX",
+        locationUrl: "https://maps.google.com/?q=19.432608,-99.133208",
         themeId: "INFORMAL",
         primaryColorHex: "#D84315",
         deliveryModes: ["LOCAL", "PICKUP", "DELIVERY"],
@@ -1952,6 +2055,30 @@
       const modesSummary = (profile.deliveryModes || ["LOCAL"])
         .map((m) => getDeliveryModeLabel(m))
         .join(" • ");
+      const businessNavUrl = resolveBusinessNavigationUrl(profile.address, profile.locationUrl);
+      const businessLocationHtml = businessNavUrl
+        ? `
+          <a
+            class="business-location-card"
+            id="businessLocationLink"
+            href="${escapeHtml(businessNavUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Abrir ubicación del negocio en mapa"
+          >
+            <div class="business-location-info">
+              <span class="business-location-pin" aria-hidden="true">📍</span>
+              <div class="business-location-text">
+                <span class="business-location-label">Ubicación del negocio</span>
+                <span class="business-location-addr">${escapeHtml(
+                  String(profile.address || "").trim() || "Ver ubicación en el mapa"
+                )}</span>
+              </div>
+            </div>
+            <span class="business-location-cta">Cómo llegar ↗</span>
+          </a>
+        `
+        : "";
 
       const visibleCount = groups.reduce((acc, g) => acc + g.items.length, 0);
 
@@ -2016,6 +2143,7 @@
               </div>
             </div>
           </div>
+          ${businessLocationHtml}
         </header>
 
         <nav class="sticky-nav" aria-label="Navegación de categorías">

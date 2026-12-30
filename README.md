@@ -23,6 +23,7 @@ https://giorey.github.io/MenuYaWeb/?demo=1&mesa=4
 ## Características
 
 - **Estilo Informal en temas Claro y Oscuro:** Renderiza el diseño Informal (fotos protagonistas, tarjetas suaves y botones rápidos) respetando el tema (**Claro** u **Oscuro**) y el **color de acento** configurados exclusivamente desde la aplicación Android MenúYa.
+- **Ubicación del negocio con navegación en 1 clic:** Muestra la dirección física del establecimiento en la cabecera con un botón **Cómo llegar ↗** que abre directamente Google Maps/Waze/Apple Maps (ya sea desde el enlace guardado o generando búsqueda por dirección).
 - **Carga asíncrona con "Cargar más":** Descarga los platillos desde Cloud Firestore en lotes progresivos (`orderBy` + `limit` + `startAfter`, 12 platillos por lote) sin requerir índices compuestos y con botón **Cargar más platillos** para cartas extensas.
 - **Zoom interactivo en imágenes:** Lightbox a pantalla completa para ampliar fotos de platillos y logo (botones `+`/`−`/`1:1`, doble toque, pellizco táctil y arrastre).
 - **Vista de detalle del platillo (Single):** Al tocar cualquier tarjeta se abre la ficha individual con foto ampliable, descripción completa, lista de **ingredientes**, cantidad y nota para cocina.

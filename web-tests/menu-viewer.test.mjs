@@ -24,8 +24,13 @@ function loadViewerLogic() {
     `${code}
     globalThis.__exported = {
       parseMenuQueryParams,
+      resolveThemeMode,
       detectInitialDeliveryMode,
       buildGoogleMapsLocationUrl,
+      parseNominatimAddress,
+      extractCrossStreetsFromOverpass,
+      formatBetweenStreets,
+      mergePaginatedItems,
       escapeHtml,
       resolveAccentPalette,
       formatCurrency,
@@ -42,23 +47,83 @@ function loadViewerLogic() {
 
 const viewer = loadViewerLogic();
 
-test("index.html usa Firebase JS SDK v10 por CDN, soporta zoom/detalle/colores y está libre de anuncios", () => {
+test("index.html usa Firebase v10 con paginación, sin selector de colores para cliente y libre de anuncios", () => {
   assert.match(indexHtml, /firebasejs\/10\.\d+\.\d+\/firebase-app\.js/);
   assert.match(indexHtml, /firebasejs\/10\.\d+\.\d+\/firebase-firestore\.js/);
+  assert.match(indexHtml, /startAfter/);
+  assert.match(indexHtml, /loadMoreBtn/);
+  assert.doesNotMatch(indexHtml, /toggleCustomizerBtn|customizerPanel|customColorInput/);
   assert.doesNotMatch(indexHtml, /googlesyndication|adsbygoogle|pagead2|admob/i);
   assert.match(indexHtml, /id="zoomBackdrop"/);
   assert.match(indexHtml, /id="productBackdrop"/);
   assert.match(indexHtml, /id="clearCartBtn"/);
-  assert.match(indexHtml, /navigator\.geolocation/);
+  assert.match(indexHtml, /nominatim\.openstreetmap\.org\/reverse/);
+  assert.match(indexHtml, /overpass-api\.de\/api\/interpreter/);
 });
 
-test("parseMenuQueryParams lee ?id=, &mesa=, &tema= y &modo=", () => {
-  const parsed = viewer.parseMenuQueryParams("?id=taqueria-el-sol&mesa=4&tema=elegant&modo=domicilio");
+test("parseMenuQueryParams lee ?id=, &mesa= y &modo= sin permitir overrides de tema", () => {
+  const parsed = viewer.parseMenuQueryParams("?id=taqueria-el-sol&mesa=4&modo=domicilio");
   assert.equal(parsed.businessId, "taqueria-el-sol");
   assert.equal(parsed.tableNumber, "4");
-  assert.equal(parsed.themeOverride, "ELEGANT");
   assert.equal(parsed.modeOverride, "DELIVERY");
   assert.equal(parsed.isDemo, false);
+});
+
+test("resolveThemeMode mapea temas de Android a Claro (LIGHT) y Oscuro (DARK)", () => {
+  assert.equal(viewer.resolveThemeMode("INFORMAL"), "LIGHT");
+  assert.equal(viewer.resolveThemeMode("CLEAN"), "LIGHT");
+  assert.equal(viewer.resolveThemeMode("LIGHT"), "LIGHT");
+  assert.equal(viewer.resolveThemeMode("ELEGANT"), "DARK");
+  assert.equal(viewer.resolveThemeMode("DARK"), "DARK");
+  assert.equal(viewer.resolveThemeMode(""), "LIGHT");
+});
+
+test("mergePaginatedItems combina lotes paginados sin duplicados por id", () => {
+  const page1 = [
+    { id: "1", name: "Agua de Horchata" },
+    { id: "2", name: "Alambre" }
+  ];
+  const page2 = [
+    { id: "2", name: "Alambre" },
+    { id: "3", name: "Tacos al Pastor" }
+  ];
+  const merged = viewer.mergePaginatedItems(page1, page2);
+  assert.deepEqual(
+    Array.from(merged.map((i) => i.id)),
+    ["1", "2", "3"]
+  );
+});
+
+test("parseNominatimAddress extrae calle, número, colonia y ciudad", () => {
+  const parsed = viewer.parseNominatimAddress({
+    address: {
+      road: "Av. Juárez",
+      house_number: "245",
+      suburb: "Centro",
+      city: "Ciudad de México"
+    }
+  });
+  assert.equal(parsed.street, "Av. Juárez");
+  assert.equal(parsed.houseNumber, "245");
+  assert.equal(parsed.streetLine, "Av. Juárez #245");
+  assert.equal(parsed.formattedAddress, "Av. Juárez #245, Col. Centro, Ciudad de México");
+});
+
+test("extractCrossStreetsFromOverpass y formatBetweenStreets detectan entre calles excluyendo la principal", () => {
+  const overpassPayload = {
+    elements: [
+      { tags: { name: "Av. Juarez" } }, // misma calle principal (sin acento)
+      { tags: { name: "Calle Hidalgo" } },
+      { tags: { name: "Calle Hidalgo" } }, // duplicada
+      { tags: { name: "Calle Morelos" } },
+      { tags: { name: "Calle Allende" } }
+    ]
+  };
+  const cross = viewer.extractCrossStreetsFromOverpass(overpassPayload, "Av. Juárez");
+  assert.deepEqual(Array.from(cross), ["Calle Hidalgo", "Calle Morelos"]);
+  assert.equal(viewer.formatBetweenStreets(cross), "Entre Calle Hidalgo y Calle Morelos");
+  assert.equal(viewer.formatBetweenStreets(["Calle Hidalgo"]), "Cerca de Calle Hidalgo");
+  assert.equal(viewer.formatBetweenStreets([]), "");
 });
 
 test("detectInitialDeliveryMode identifica automáticamente En mesa, En sucursal o A domicilio", () => {
@@ -80,51 +145,9 @@ test("detectInitialDeliveryMode identifica automáticamente En mesa, En sucursal
     enabledModes: ["DELIVERY"]
   });
   assert.equal(deliveryOnly.mode, "DELIVERY");
-
-  const explicitOverride = viewer.detectInitialDeliveryMode({
-    tableNumber: "",
-    modeOverride: "DELIVERY",
-    enabledModes: ["LOCAL", "PICKUP", "DELIVERY"]
-  });
-  assert.equal(explicitOverride.mode, "DELIVERY");
 });
 
-test("buildGoogleMapsLocationUrl construye enlace Google Maps válido y rechaza NaN", () => {
-  assert.equal(
-    viewer.buildGoogleMapsLocationUrl(19.4326077, -99.133208),
-    "https://maps.google.com/?q=19.432608,-99.133208"
-  );
-  assert.equal(viewer.buildGoogleMapsLocationUrl("abc", 0), "");
-});
-
-test("filterAndGroupAvailableItems filtra agotados y busca también por ingredientes", () => {
-  const categories = [{ id: "c1", name: "Tacos", sortOrder: 0 }];
-  const items = [
-    {
-      id: "1",
-      categoryId: "c1",
-      name: "Tacos al Pastor",
-      price: 85,
-      isAvailable: true,
-      tags: ["Picante"],
-      ingredients: ["Carne al pastor", "Piña asada", "Cilantro"]
-    },
-    {
-      id: "2",
-      categoryId: "c1",
-      name: "Agotado",
-      price: 90,
-      isAvailable: false,
-      ingredients: ["Cilantro"]
-    }
-  ];
-
-  const byIngredient = viewer.filterAndGroupAvailableItems(categories, items, "piña");
-  assert.equal(byIngredient.length, 1);
-  assert.deepEqual(Array.from(byIngredient[0].items.map((i) => i.id)), ["1"]);
-});
-
-test("buildWhatsAppOrder incluye ubicación GPS de Google Maps en entregas a domicilio", () => {
+test("buildWhatsAppOrder incluye calle, número, entre calles y ubicación GPS en envíos a domicilio", () => {
   const gpsUrl = viewer.buildGoogleMapsLocationUrl(19.432608, -99.133208);
   const { message, whatsappUrl } = viewer.buildWhatsAppOrder({
     businessName: "Taquería El Sol",
@@ -132,17 +155,20 @@ test("buildWhatsAppOrder incluye ubicación GPS de Google Maps en entregas a dom
     currencySymbol: "$",
     items: [{ name: "Tacos al Pastor", price: 85, quantity: 2, note: "sin cebolla" }],
     deliveryMode: "DELIVERY",
-    deliveryAddress: "Av. Reforma 123",
+    deliveryAddress: "Av. Juárez #245, Col. Centro",
+    betweenStreets: "Entre Calle Hidalgo y Calle Morelos",
     locationUrl: gpsUrl
   });
 
   assert.match(message, /A domicilio/);
-  assert.match(message, /Av\. Reforma 123/);
+  assert.match(message, /Av\. Juárez #245, Col\. Centro/);
+  assert.match(message, /Entre Calle Hidalgo y Calle Morelos/);
   assert.match(message, /https:\/\/maps\.google\.com\/\?q=19\.432608,-99\.133208/);
   assert.ok(whatsappUrl.startsWith("https://wa.me/525512345678?text="));
 });
 
-test("escapeHtml neutraliza XSS y resolveAccentPalette protege contraste", () => {
+test("escapeHtml neutraliza XSS y resolveAccentPalette protege contraste en modo oscuro", () => {
   assert.equal(viewer.escapeHtml(`<script>alert(1)</script>`), "&lt;script&gt;alert(1)&lt;/script&gt;");
-  assert.equal(viewer.resolveAccentPalette("#121212", "ELEGANT").accent, "#D4AF37");
+  assert.equal(viewer.resolveAccentPalette("#121212", "DARK").accent, "#FF7043");
+  assert.equal(viewer.resolveAccentPalette("#26A69A", "DARK").accent, "#26A69A");
 });

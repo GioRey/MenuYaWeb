@@ -3,78 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1B5E20" />
+  <meta name="theme-color" content="#D84315" />
   <meta name="description" content="Carta digital interactiva creada con MenúYa: Crea tu Carta QR. Sin anuncios y con pedidos directos por WhatsApp." />
   <title>MenúYa — Carta Digital</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       Design Tokens Base + 3 Plantillas Dinámicas (CLEAN, ELEGANT, INFORMAL)
+       Estilo Informal (Claro y Oscuro) — Colores controlados solo desde Android
        100% libre de anuncios — MenúYa: Crea tu Carta QR
        ========================================================================= */
     :root {
-      --bg: #ffffff;
-      --surface: #fafafa;
-      --surface-elevated: #ffffff;
-      --border: #e5e7eb;
-      --text-primary: #18181b;
-      --text-secondary: #6b7280;
-      --accent: #1b5e20;
-      --on-accent: #ffffff;
-      --accent-soft: rgba(27, 94, 32, 0.12);
-      --badge-bg: rgba(27, 94, 32, 0.12);
-      --badge-text: #1b5e20;
-      --font-title: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --radius-card: 16px;
-      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
-      --shadow-float: 0 10px 28px rgba(15, 23, 42, 0.18);
-      --whatsapp: #25d366;
-      --whatsapp-dark: #1da851;
-      --danger: #dc2626;
-    }
-
-    body[data-theme="ELEGANT"] {
-      --bg: #121212;
-      --surface: #1b1b1d;
-      --surface-elevated: #232326;
-      --border: rgba(212, 175, 55, 0.28);
-      --text-primary: #f5f1e8;
-      --text-secondary: #b8b2a6;
-      --font-title: "Playfair Display", Georgia, "Times New Roman", serif;
-      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --radius-card: 12px;
-      --shadow-card: none;
-    }
-
-    body[data-theme="CLEAN"] {
-      --bg: #ffffff;
-      --surface: #fafafa;
-      --surface-elevated: #ffffff;
-      --border: #e5e7eb;
-      --text-primary: #18181b;
-      --text-secondary: #6b7280;
-      --font-title: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --radius-card: 16px;
-      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04);
-    }
-
-    body[data-theme="INFORMAL"] {
       --bg: #fff8f2;
       --surface: #ffffff;
       --surface-elevated: #ffffff;
       --border: rgba(216, 67, 21, 0.22);
       --text-primary: #1f1612;
       --text-secondary: #5c4b42;
-      --font-title: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --accent: #d84315;
+      --on-accent: #ffffff;
+      --accent-soft: rgba(216, 67, 21, 0.14);
+      --badge-bg: #d84315;
+      --badge-text: #ffffff;
+      --font-title: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --radius-card: 20px;
       --shadow-card: 0 6px 18px rgba(31, 22, 18, 0.07);
+      --shadow-float: 0 10px 28px rgba(15, 23, 42, 0.22);
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
+      --danger: #dc2626;
+    }
+
+    body[data-theme="LIGHT"] {
+      --bg: #fff8f2;
+      --surface: #ffffff;
+      --surface-elevated: #ffffff;
+      --text-primary: #1f1612;
+      --text-secondary: #5c4b42;
+      --shadow-card: 0 6px 18px rgba(31, 22, 18, 0.07);
+    }
+
+    body[data-theme="DARK"] {
+      --bg: #121216;
+      --surface: #1d1d24;
+      --surface-elevated: #24242d;
+      --text-primary: #faf7ff;
+      --text-secondary: #c2bad0;
+      --shadow-card: 0 8px 22px rgba(0, 0, 0, 0.32);
     }
 
     * {
@@ -115,39 +94,22 @@
       border-bottom: 1px solid #fde68a;
     }
 
-    /* Header de marca */
+    /* Header de marca — Estilo Informal */
     .brand-header {
-      padding: 20px 16px 14px;
-      position: relative;
-    }
-
-    body[data-theme="ELEGANT"] .brand-header {
-      text-align: center;
-      padding-top: 28px;
-    }
-
-    body[data-theme="INFORMAL"] .brand-header {
       padding: 16px;
+      position: relative;
     }
 
     .brand-card {
       display: flex;
       align-items: center;
       gap: 14px;
-      position: relative;
-    }
-
-    body[data-theme="ELEGANT"] .brand-card {
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    body[data-theme="INFORMAL"] .brand-card {
       background: var(--accent);
       color: var(--on-accent);
       padding: 18px;
       border-radius: 22px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      position: relative;
     }
 
     .brand-logo {
@@ -155,21 +117,15 @@
       height: 64px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: var(--accent-soft);
-      border: 2px solid var(--border);
+      background: rgba(255, 255, 255, 0.22);
+      border: 2px solid rgba(255, 255, 255, 0.45);
       display: grid;
       place-items: center;
       font-size: 26px;
-      font-weight: 700;
-      color: var(--accent);
+      font-weight: 800;
+      color: var(--on-accent);
       overflow: hidden;
       cursor: pointer;
-    }
-
-    body[data-theme="INFORMAL"] .brand-logo {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: rgba(255, 255, 255, 0.45);
-      color: var(--on-accent);
     }
 
     .brand-logo img {
@@ -187,9 +143,9 @@
     .brand-title {
       font-family: var(--font-title);
       font-size: 24px;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
     }
 
     .brand-badges {
@@ -200,137 +156,24 @@
       margin-top: 6px;
     }
 
-    body[data-theme="ELEGANT"] .brand-badges {
-      justify-content: center;
-    }
-
     .mesa-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       padding: 4px 12px;
       border-radius: 999px;
-      background: var(--accent);
-      color: var(--on-accent);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    body[data-theme="INFORMAL"] .mesa-pill {
       background: rgba(255, 255, 255, 0.22);
       color: var(--on-accent);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .modes-subtitle {
       font-size: 12px;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    body[data-theme="INFORMAL"] .modes-subtitle {
       color: var(--on-accent);
-      opacity: 0.9;
-    }
-
-    .customize-btn {
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-primary);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-    }
-
-    body[data-theme="ELEGANT"] .customize-btn {
-      position: absolute;
-      top: 0;
-      right: 0;
-    }
-
-    body[data-theme="INFORMAL"] .customize-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: rgba(255, 255, 255, 0.4);
-      color: var(--on-accent);
-    }
-
-    /* Panel personalizador de colores */
-    .customizer-panel {
-      margin: 12px 16px 0;
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-card);
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .customizer-panel.open {
-      display: flex;
-    }
-
-    .customizer-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .swatch-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .color-swatch {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
-    }
-
-    .color-swatch.active {
-      border-color: var(--text-primary);
-      transform: scale(1.1);
-    }
-
-    .color-input-native {
-      width: 34px;
-      height: 30px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2px;
-      background: var(--surface);
-      cursor: pointer;
-    }
-
-    .mini-chip-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-primary);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 12px;
+      opacity: 0.92;
       font-weight: 600;
-      cursor: pointer;
-    }
-
-    .mini-chip-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--on-accent);
     }
 
     /* Barra sticky de búsqueda y categorías */
@@ -391,7 +234,7 @@
       border-radius: 999px;
       font-family: var(--font-body);
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -401,7 +244,7 @@
       color: var(--on-accent);
     }
 
-    /* Secciones y platillos */
+    /* Secciones y platillos — Estilo Informal */
     .menu-content {
       padding: 16px;
       display: flex;
@@ -421,17 +264,10 @@
     .category-heading h2 {
       font-family: var(--font-title);
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent);
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
-    }
-
-    body[data-theme="CLEAN"] .category-heading h2 {
-      color: var(--text-primary);
-      text-transform: none;
-      letter-spacing: -0.01em;
-      font-size: 19px;
     }
 
     .category-rule {
@@ -443,11 +279,11 @@
     .items-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
+      gap: 14px;
     }
 
     @media (min-width: 640px) {
-      body[data-theme="INFORMAL"] .items-grid {
+      .items-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -459,52 +295,26 @@
       box-shadow: var(--shadow-card);
       overflow: hidden;
       display: flex;
-      gap: 12px;
-      padding: 14px;
-      align-items: center;
+      flex-direction: column;
+      align-items: stretch;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
     .dish-card:hover {
       border-color: var(--accent);
-    }
-
-    body[data-theme="ELEGANT"] .dish-card {
-      flex-direction: row-reverse;
-      align-items: flex-start;
-    }
-
-    body[data-theme="INFORMAL"] .dish-card {
-      flex-direction: column;
-      align-items: stretch;
-      padding: 0;
-      gap: 0;
+      transform: translateY(-1px);
     }
 
     .dish-media {
-      width: 86px;
-      height: 86px;
-      border-radius: 12px;
+      width: 100%;
+      height: 176px;
       overflow: hidden;
       flex-shrink: 0;
       background: var(--accent-soft);
       display: grid;
       place-items: center;
       position: relative;
-    }
-
-    body[data-theme="ELEGANT"] .dish-media {
-      width: 76px;
-      height: 76px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    body[data-theme="INFORMAL"] .dish-media {
-      width: 100%;
-      height: 172px;
-      border-radius: 0;
     }
 
     .dish-media img {
@@ -516,59 +326,53 @@
 
     .zoom-hint-badge {
       position: absolute;
-      right: 6px;
-      bottom: 6px;
-      width: 24px;
-      height: 24px;
+      right: 10px;
+      bottom: 10px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       border: none;
-      background: rgba(0, 0, 0, 0.56);
+      background: rgba(0, 0, 0, 0.58);
       color: #ffffff;
-      font-size: 12px;
+      font-size: 13px;
       display: grid;
       place-items: center;
       cursor: zoom-in;
     }
 
     .dish-media-placeholder {
-      font-size: 28px;
-      opacity: 0.7;
+      font-size: 38px;
+      opacity: 0.72;
     }
 
     .dish-body {
       flex: 1;
       min-width: 0;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
-
-    body[data-theme="INFORMAL"] .dish-body { padding: 14px; }
 
     .dish-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
     }
 
     .dish-tag {
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--badge-bg);
       color: var(--badge-text);
     }
 
-    body[data-theme="INFORMAL"] .dish-tag {
-      background: var(--accent);
-      color: var(--on-accent);
-    }
-
     .dish-name {
       font-family: var(--font-title);
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 800;
       color: var(--text-primary);
     }
 
@@ -584,7 +388,7 @@
     .dish-ingredients-hint {
       font-size: 11px;
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .dish-footer {
@@ -592,12 +396,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 4px;
+      margin-top: auto;
+      padding-top: 6px;
     }
 
     .dish-price {
       font-family: var(--font-title);
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--accent);
     }
@@ -609,7 +414,7 @@
       font-family: var(--font-body);
       font-size: 13px;
       font-weight: 700;
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
@@ -650,6 +455,53 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--text-primary);
+    }
+
+    /* Paginación asíncrona ("Cargar más") */
+    .load-more-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px 12px;
+    }
+
+    .load-more-btn {
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 220px;
+    }
+
+    .load-more-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .load-more-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .mini-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: inline-block;
     }
 
     /* Barra flotante del carrito */
@@ -1009,7 +861,7 @@
       gap: 8px;
       padding: 8px 12px;
       border-radius: 10px;
-      background: rgba(27, 94, 32, 0.12);
+      background: var(--accent-soft);
       color: var(--accent);
       font-size: 12px;
       font-weight: 600;
@@ -1106,10 +958,10 @@
     }
   </style>
 </head>
-<body data-theme="CLEAN">
+<body data-theme="LIGHT">
   <div id="demoBanner" class="demo-banner" style="display: none;">
-    <span>Vista interactiva de demostración</span>
-    <span style="font-weight: 700;">Usa el botón 🎨 para probar colores y plantillas</span>
+    <span>Vista interactiva de demostración — Estilo Informal</span>
+    <span style="font-weight: 700;">Tema y color configurables desde la app MenúYa</span>
   </div>
 
   <main class="app-shell">
@@ -1143,7 +995,7 @@
     </div>
   </div>
 
-  <!-- Modal Bottom Sheet del carrito + Ubicación GPS + WhatsApp -->
+  <!-- Modal Bottom Sheet del carrito + Ubicación GPS + Calle y Entre Calles + WhatsApp -->
   <div id="cartBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="cartSheetTitle">
     <div class="cart-sheet">
       <div class="sheet-header">
@@ -1193,6 +1045,10 @@
       doc,
       getDoc,
       collection,
+      query,
+      orderBy,
+      limit,
+      startAfter,
       getDocs
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -1206,20 +1062,22 @@
       appId: "1:107719282644:web:709f6618d3f83d37479041"
     };
 
+    /** Tamaño de lote por página para carga asíncrona progresiva ("Cargar más"). */
+    const ITEMS_PAGE_SIZE = 12;
+
     /* === MENUYA_PURE_LOGIC_START === */
 
     /**
-     * Extrae los parámetros `id`, `mesa`, `tema`, `modo` y `demo` desde una cadena de consulta URL.
+     * Extrae los parámetros `id`, `mesa`, `modo` y `demo` desde una cadena de consulta URL.
      *
      * @param {string} search Cadena `window.location.search` (ej. `"?id=taqueria-sol&mesa=4"`).
-     * @returns {{ businessId: string, tableNumber: string, themeOverride: string, modeOverride: string, isDemo: boolean }}
+     * @returns {{ businessId: string, tableNumber: string, modeOverride: string, isDemo: boolean }}
      */
     function parseMenuQueryParams(search) {
       const params = new URLSearchParams(search || "");
       const businessId = (params.get("id") || "").trim();
       const rawMesa = (params.get("mesa") || "").trim();
       const tableNumber = /^[0-9A-Za-z-]+$/.test(rawMesa) ? rawMesa : "";
-      const themeOverride = (params.get("tema") || "").trim().toUpperCase();
       const rawModo = (params.get("modo") || "").trim().toLowerCase();
       const modeMap = {
         mesa: "LOCAL",
@@ -1232,7 +1090,20 @@
       };
       const modeOverride = modeMap[rawModo] || "";
       const isDemo = params.get("demo") === "1" || businessId.toLowerCase() === "demo";
-      return { businessId, tableNumber, themeOverride, modeOverride, isDemo };
+      return { businessId, tableNumber, modeOverride, isDemo };
+    }
+
+    /**
+     * Mapea el `themeId` guardado desde la app Android al modo visual del visor web (`LIGHT` o `DARK`).
+     *
+     * El estilo visual activo es **Informal**; el negocio elige desde Android entre Claro y Oscuro.
+     *
+     * @param {string} themeId Valor almacenado en Firestore (`INFORMAL`, `CLEAN`, `ELEGANT`, `LIGHT`, `DARK`).
+     * @returns {"LIGHT"|"DARK"} Modo claro u oscuro para el visor web.
+     */
+    function resolveThemeMode(themeId) {
+      const normalized = String(themeId || "").trim().toUpperCase();
+      return normalized === "ELEGANT" || normalized === "DARK" ? "DARK" : "LIGHT";
     }
 
     /**
@@ -1297,6 +1168,104 @@
     }
 
     /**
+     * Normaliza un nombre de calle para comparaciones insensibles a acentos y mayúsculas.
+     *
+     * @param {string} name Nombre de calle.
+     * @returns {string} Cadena normalizada.
+     */
+    function normalizeStreetName(name) {
+      return String(name || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim()
+        .toLowerCase();
+    }
+
+    /**
+     * Extrae calle, número exterior, colonia y ciudad desde una respuesta JSON de Nominatim (OpenStreetMap).
+     *
+     * @param {object|null} nominatimJson Respuesta de `nominatim.openstreetmap.org/reverse`.
+     * @returns {{ street: string, houseNumber: string, streetLine: string, neighborhood: string, city: string, formattedAddress: string }}
+     */
+    function parseNominatimAddress(nominatimJson) {
+      const addr = (nominatimJson && nominatimJson.address) || {};
+      const street = String(
+        addr.road || addr.pedestrian || addr.residential || addr.footway || addr.street || ""
+      ).trim();
+      const houseNumber = String(addr.house_number || "").trim();
+      const neighborhood = String(
+        addr.neighbourhood || addr.suburb || addr.quarter || addr.village || ""
+      ).trim();
+      const city = String(addr.city || addr.town || addr.municipality || "").trim();
+
+      const streetLine = [street, houseNumber ? `#${houseNumber}` : ""].filter(Boolean).join(" ").trim();
+      const parts = [streetLine, neighborhood ? `Col. ${neighborhood}` : "", city].filter(Boolean);
+      const formattedAddress = parts.join(", ") || String(nominatimJson?.display_name || "").split(",").slice(0, 3).join(",").trim();
+
+      return { street, houseNumber, streetLine, neighborhood, city, formattedAddress };
+    }
+
+    /**
+     * Identifica hasta 2 calles aledañas o transversales (entre calles) a partir de una respuesta
+     * de Overpass API excluyendo la calle principal del usuario.
+     *
+     * @param {object|null} overpassJson Respuesta JSON de Overpass API.
+     * @param {string} primaryStreetName Calle principal detectada por geocodificación inversa.
+     * @returns {string[]} Lista de hasta 2 nombres de calles transversales distintas.
+     */
+    function extractCrossStreetsFromOverpass(overpassJson, primaryStreetName = "") {
+      const elements = Array.isArray(overpassJson?.elements) ? overpassJson.elements : [];
+      const primaryNorm = normalizeStreetName(primaryStreetName);
+      const seen = new Set();
+      if (primaryNorm) seen.add(primaryNorm);
+
+      const crossStreets = [];
+      for (const el of elements) {
+        const rawName = String(el?.tags?.name || "").trim();
+        if (!rawName) continue;
+        const norm = normalizeStreetName(rawName);
+        if (!norm || seen.has(norm)) continue;
+        seen.add(norm);
+        crossStreets.push(rawName);
+        if (crossStreets.length >= 2) break;
+      }
+      return crossStreets;
+    }
+
+    /**
+     * Formatea la lista de calles transversales en un texto amigable para UI y WhatsApp.
+     *
+     * @param {string[]} crossStreets Nombres de calles cercanas.
+     * @returns {string} Ej. `"Entre Calle Hidalgo y Av. Morelos"` o cadena vacía si no hay datos.
+     */
+    function formatBetweenStreets(crossStreets) {
+      const clean = (Array.isArray(crossStreets) ? crossStreets : [])
+        .map((s) => String(s || "").trim())
+        .filter(Boolean);
+      if (clean.length >= 2) return `Entre ${clean[0]} y ${clean[1]}`;
+      if (clean.length === 1) return `Cerca de ${clean[0]}`;
+      return "";
+    }
+
+    /**
+     * Combina lotes paginados de platillos evitando duplicados por `id`.
+     *
+     * @param {Array<object>} existingItems Platillos ya cargados.
+     * @param {Array<object>} incomingItems Nuevo lote descargado de Firestore.
+     * @returns {Array<object>} Arreglo combinado sin duplicados preservando el orden.
+     */
+    function mergePaginatedItems(existingItems, incomingItems) {
+      const map = new Map();
+      (existingItems || []).forEach((item) => {
+        if (item && item.id) map.set(item.id, item);
+      });
+      (incomingItems || []).forEach((item) => {
+        if (item && item.id) map.set(item.id, item);
+      });
+      return Array.from(map.values());
+    }
+
+    /**
      * Escapa caracteres HTML potencialmente peligrosos para prevenir XSS al renderizar texto del menú.
      *
      * @param {string} value Texto sin escapar.
@@ -1312,14 +1281,16 @@
     }
 
     /**
-     * Normaliza un color hexadecimal `#RRGGBB` y calcula si el texto sobre él debe ser claro u oscuro.
+     * Normaliza un color hexadecimal `#RRGGBB` recibido desde Firestore y calcula
+     * texto de alto contraste y bordes compatibles con modo `LIGHT` o `DARK`.
      *
-     * @param {string} rawHex Color hexadecimal recibido desde Firestore o elegido por el usuario.
-     * @param {string} themeId Plantilla (`ELEGANT`, `CLEAN`, `INFORMAL`).
-     * @returns {{ accent: string, onAccent: string, accentSoft: string }}
+     * @param {string} rawHex Color hexadecimal recibido desde Firestore.
+     * @param {string} themeMode Modo visual (`LIGHT` o `DARK`, o `themeId` legado).
+     * @returns {{ accent: string, onAccent: string, accentSoft: string, borderTint: string }}
      */
-    function resolveAccentPalette(rawHex, themeId) {
-      const fallback = themeId === "ELEGANT" ? "#D4AF37" : themeId === "INFORMAL" ? "#D84315" : "#1B5E20";
+    function resolveAccentPalette(rawHex, themeMode) {
+      const mode = resolveThemeMode(themeMode);
+      const fallback = mode === "DARK" ? "#FF7043" : "#D84315";
       const candidate = typeof rawHex === "string" ? rawHex.trim() : "";
       const hex = /^#[0-9A-Fa-f]{6}$/.test(candidate) ? candidate.toUpperCase() : fallback;
 
@@ -1328,17 +1299,28 @@
       const b = parseInt(hex.slice(5, 7), 16);
       const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
 
-      if (themeId === "ELEGANT" && luminance < 0.22) {
+      // Protegemos contraste mínimo si el color es casi negro sobre fondo oscuro o casi blanco sobre fondo claro.
+      if (mode === "DARK" && luminance < 0.12) {
         return {
-          accent: "#D4AF37",
+          accent: "#FF7043",
           onAccent: "#18181B",
-          accentSoft: "rgba(212, 175, 55, 0.16)"
+          accentSoft: "rgba(255, 112, 67, 0.18)",
+          borderTint: "rgba(255, 112, 67, 0.34)"
+        };
+      }
+      if (mode === "LIGHT" && luminance > 0.88) {
+        return {
+          accent: "#D84315",
+          onAccent: "#FFFFFF",
+          accentSoft: "rgba(216, 67, 21, 0.14)",
+          borderTint: "rgba(216, 67, 21, 0.24)"
         };
       }
 
       const onAccent = luminance > 0.56 ? "#18181B" : "#FFFFFF";
-      const accentSoft = `rgba(${r}, ${g}, ${b}, 0.14)`;
-      return { accent: hex, onAccent, accentSoft };
+      const accentSoft = `rgba(${r}, ${g}, ${b}, ${mode === "DARK" ? 0.20 : 0.14})`;
+      const borderTint = `rgba(${r}, ${g}, ${b}, ${mode === "DARK" ? 0.34 : 0.22})`;
+      return { accent: hex, onAccent, accentSoft, borderTint };
     }
 
     /**
@@ -1380,7 +1362,7 @@
      * @returns {Array<{ category: object, items: Array<object> }>} Grupos visibles con al menos un platillo disponible.
      */
     function filterAndGroupAvailableItems(categories, items, searchQuery = "") {
-      const query = (searchQuery || "").trim().toLowerCase();
+      const queryText = (searchQuery || "").trim().toLowerCase();
       const availableItems = (items || []).filter((item) => item && item.isAvailable !== false);
       const sortedCategories = [...(categories || [])].sort(
         (a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)
@@ -1391,7 +1373,7 @@
           const matched = availableItems
             .filter((item) => item.categoryId === category.id)
             .filter((item) => {
-              if (!query) return true;
+              if (!queryText) return true;
               const haystack = [
                 item.name || "",
                 item.description || "",
@@ -1400,7 +1382,7 @@
               ]
                 .join(" ")
                 .toLowerCase();
-              return haystack.includes(query);
+              return haystack.includes(queryText);
             })
             .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "es"));
 
@@ -1448,8 +1430,8 @@
     }
 
     /**
-     * Formatea el ticket del pedido con emojis, subtotales, notas, número de mesa y ubicación GPS
-     * de Google Maps (si aplica), generando el enlace `https://wa.me/{whatsappNumber}?text=...`.
+     * Formatea el ticket del pedido con emojis, subtotales, notas, número de mesa, calle/número,
+     * entre calles y enlace de Google Maps (si aplica), generando `https://wa.me/{whatsappNumber}?text=...`.
      *
      * @param {object} params Parámetros del pedido.
      * @returns {{ message: string, whatsappUrl: string }}
@@ -1462,6 +1444,7 @@
       deliveryMode,
       tableNumber = "",
       deliveryAddress = "",
+      betweenStreets = "",
       locationUrl = "",
       generalNote = ""
     }) {
@@ -1477,6 +1460,9 @@
       }
       if (deliveryMode === "DELIVERY" && String(deliveryAddress || "").trim()) {
         lines.push(`🏠 Dirección: ${String(deliveryAddress).trim()}`);
+      }
+      if (deliveryMode === "DELIVERY" && String(betweenStreets || "").trim()) {
+        lines.push(`🧭 Entre calles: ${String(betweenStreets).trim()}`);
       }
       if (deliveryMode === "DELIVERY" && String(locationUrl || "").trim()) {
         lines.push(`📍 Ubicación GPS: ${String(locationUrl).trim()}`);
@@ -1508,8 +1494,6 @@
 
     /* === MENUYA_PURE_LOGIC_END === */
 
-    const COLOR_PRESETS = ["#1B5E20", "#D84315", "#D4AF37", "#C62828", "#1565C0", "#6A1B9A", "#00695C", "#212121"];
-
     const DEMO_MENU_DATA = {
       profile: {
         id: "taqueria-el-sol",
@@ -1517,77 +1501,47 @@
         whatsappNumber: "525512345678",
         currencySymbol: "$",
         logoBase64: null,
-        themeId: "CLEAN",
-        primaryColorHex: "#1B5E20",
+        themeId: "INFORMAL",
+        primaryColorHex: "#D84315",
         deliveryModes: ["LOCAL", "PICKUP", "DELIVERY"],
         categories: [
-          { id: "cat-tacos", name: "Tacos", sortOrder: 0 },
-          { id: "cat-bebidas", name: "Bebidas", sortOrder: 1 },
+          { id: "cat-tacos", name: "Tacos y Antojitos", sortOrder: 0 },
+          { id: "cat-bebidas", name: "Bebidas Frescas", sortOrder: 1 },
           { id: "cat-postres", name: "Postres", sortOrder: 2 }
         ]
       },
       items: [
-        {
-          id: "item-pastor",
-          categoryId: "cat-tacos",
-          name: "Tacos al Pastor (Orden de 3)",
-          description: "Carne adobada al trompo con piña asada, cilantro fresco y cebolla.",
-          price: 85,
-          isAvailable: true,
-          tags: ["Nuevo", "Picante"],
-          ingredients: ["Carne al pastor", "Tortilla de maíz", "Piña asada", "Cilantro", "Cebolla", "Salsa de árbol"]
-        },
-        {
-          id: "item-barbacoa",
-          categoryId: "cat-tacos",
-          name: "Tacos de Barbacoa",
-          description: "Suave carne cocida a fuego lento servida con consomé de la casa.",
-          price: 95,
-          isAvailable: true,
-          tags: ["Promo"],
-          ingredients: ["Res braseada", "Consomé", "Tortilla hecha a mano", "Limón"]
-        },
-        {
-          id: "item-carnitas",
-          categoryId: "cat-tacos",
-          name: "Tacos de Carnitas (Agotado)",
-          description: "Oculto automáticamente cuando isAvailable es false.",
-          price: 90,
-          isAvailable: false,
-          tags: [],
-          ingredients: []
-        },
-        {
-          id: "item-horchata",
-          categoryId: "cat-bebidas",
-          name: "Agua de Horchata 500 ml",
-          description: "Preparada al día con arroz tostado, canela y toque de vainilla.",
-          price: 35,
-          isAvailable: true,
-          tags: ["Fresco"],
-          ingredients: ["Arroz", "Canela", "Leche evaporada", "Vainilla"]
-        },
-        {
-          id: "item-flan",
-          categoryId: "cat-postres",
-          name: "Flan Napolitano Casero",
-          description: "Cremoso con caramelo artesanal de piloncillo.",
-          price: 55,
-          isAvailable: true,
-          tags: ["Especial"],
-          ingredients: ["Leche condensada", "Huevo", "Queso crema", "Caramelo de piloncillo"]
-        }
+        { id: "item-1", categoryId: "cat-tacos", name: "Tacos al Pastor (3 pzas)", description: "Carne adobada al trompo con piña asada, cilantro y cebolla.", price: 85, isAvailable: true, tags: ["Top", "Picante"], ingredients: ["Tortilla de maíz", "Pastor", "Piña asada", "Cilantro", "Cebolla"] },
+        { id: "item-2", categoryId: "cat-tacos", name: "Tacos de Barbacoa", description: "Res cocida a fuego lento con consomé de la casa.", price: 95, isAvailable: true, tags: ["Promo"], ingredients: ["Res braseada", "Consomé", "Tortilla hecha a mano", "Limón"] },
+        { id: "item-3", categoryId: "cat-tacos", name: "Gringa de Pastor", description: "Tortilla de harina grande con queso Oaxaca fundido y pastor.", price: 110, isAvailable: true, tags: ["Favorito"], ingredients: ["Tortilla de harina", "Queso Oaxaca", "Pastor", "Piña"] },
+        { id: "item-4", categoryId: "cat-tacos", name: "Volcán de Asada", description: "Tostada dorada al carbón con queso gratinado y arrachera.", price: 78, isAvailable: true, tags: ["Nuevo"], ingredients: ["Tostada al carbón", "Arrachera", "Queso manchego", "Guacamole"] },
+        { id: "item-5", categoryId: "cat-tacos", name: "Quesadilla de Flor de Calabaza", description: "Masa azul recién hecha con epazote y quesillo.", price: 65, isAvailable: true, tags: ["Veggie"], ingredients: ["Masa azul", "Flor de calabaza", "Epazote", "Quesillo"] },
+        { id: "item-6", categoryId: "cat-tacos", name: "Alambre Especial", description: "Res, tocino, pimiento morrón, cebolla asada y queso fundido.", price: 155, isAvailable: true, tags: ["Para compartir"], ingredients: ["Bistec", "Tocino", "Pimiento", "Cebolla", "Queso"] },
+        { id: "item-7", categoryId: "cat-tacos", name: "Tacos de Suadero", description: "Suave y dorado a la plancha con salsa taquera roja.", price: 82, isAvailable: true, tags: [], ingredients: ["Suadero", "Tortilla doble", "Salsa roja"] },
+        { id: "item-8", categoryId: "cat-tacos", name: "Tacos de Carnitas (Agotado)", description: "Oculto automáticamente cuando isAvailable es false.", price: 90, isAvailable: false, tags: [], ingredients: [] },
+        { id: "item-9", categoryId: "cat-bebidas", name: "Agua de Horchata 500 ml", description: "Preparada al día con arroz tostado, canela y vainilla.", price: 35, isAvailable: true, tags: ["Fresco"], ingredients: ["Arroz", "Canela", "Leche evaporada", "Vainilla"] },
+        { id: "item-10", categoryId: "cat-bebidas", name: "Agua de Jamaica 500 ml", description: "Flor de jamaica natural infusionada en frío.", price: 35, isAvailable: true, tags: [], ingredients: ["Flor de jamaica", "Azúcar de caña"] },
+        { id: "item-11", categoryId: "cat-bebidas", name: "Limonada Mineral con Chía", description: "Limón recién exprimido con agua mineral helada.", price: 42, isAvailable: true, tags: ["Fresco"], ingredients: ["Limón", "Agua mineral", "Semillas de chía"] },
+        { id: "item-12", categoryId: "cat-bebidas", name: "Tepache Artesanal", description: "Fermentado suave de piña con piloncillo y canela.", price: 45, isAvailable: true, tags: ["Artesanal"], ingredients: ["Piña", "Piloncillo", "Canela"] },
+        { id: "item-13", categoryId: "cat-postres", name: "Flan Napolitano Casero", description: "Cremoso con caramelo artesanal de piloncillo.", price: 55, isAvailable: true, tags: ["Especial"], ingredients: ["Leche condensada", "Huevo", "Queso crema", "Piloncillo"] },
+        { id: "item-14", categoryId: "cat-postres", name: "Churros Rellenos (4 pzas)", description: "Espolvoreados con azúcar y canela, rellenos de cajeta.", price: 65, isAvailable: true, tags: ["Calientito"], ingredients: ["Harina", "Cajeta", "Canela", "Azúcar"] },
+        { id: "item-15", categoryId: "cat-postres", name: "Arroz con Leche", description: "Receta tradicional con pasas y toque de canela.", price: 48, isAvailable: true, tags: [], ingredients: ["Arroz", "Leche", "Canela", "Pasas"] }
       ]
     };
 
     const state = {
+      db: null,
+      businessSlug: "",
+      isDemoMode: false,
       profile: null,
-      originalThemeId: "CLEAN",
-      originalPrimaryColorHex: "#1B5E20",
-      activeThemeId: "CLEAN",
-      activePrimaryColorHex: "#1B5E20",
-      customizerOpen: false,
+      activeThemeMode: "LIGHT",
+      activePrimaryColorHex: "#D84315",
       items: [],
+      lastFirestoreItemDoc: null,
+      demoCursor: 0,
+      hasMoreItems: false,
+      isLoadingInitialItems: false,
+      isLoadingMoreItems: false,
       searchQuery: "",
       activeCategoryId: "",
       /** @type {Map<string, { item: object, quantity: number, note: string }>} */
@@ -1596,6 +1550,7 @@
       autoDetectedModeReason: "",
       tableNumber: "",
       deliveryAddress: "",
+      betweenStreets: "",
       gpsLocationUrl: "",
       gpsCoordsLabel: "",
       gpsStatusMessage: "",
@@ -1651,7 +1606,7 @@
       toastEl.textContent = text;
       toastEl.classList.add("show");
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
     }
 
     function isFirebaseConfigured() {
@@ -1663,51 +1618,30 @@
       );
     }
 
-    function saveLocalAppearancePrefs() {
-      if (!state.profile?.id) return;
-      try {
-        localStorage.setItem(
-          `menuya_prefs_${state.profile.id}`,
-          JSON.stringify({
-            themeId: state.activeThemeId,
-            primaryColorHex: state.activePrimaryColorHex
-          })
-        );
-      } catch (_) {}
-    }
-
-    function loadLocalAppearancePrefs(businessId) {
-      try {
-        const raw = localStorage.getItem(`menuya_prefs_${businessId}`);
-        return raw ? JSON.parse(raw) : null;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function clearLocalAppearancePrefs(businessId) {
-      try {
-        localStorage.removeItem(`menuya_prefs_${businessId}`);
-      } catch (_) {}
-    }
-
-    function applyTheme(themeId, primaryColorHex) {
-      const safeTheme = ["ELEGANT", "CLEAN", "INFORMAL"].includes(themeId) ? themeId : "CLEAN";
-      state.activeThemeId = safeTheme;
-      const palette = resolveAccentPalette(primaryColorHex, safeTheme);
+    /**
+     * Aplica el tema (Claro u Oscuro) y color de acento definidos exclusivamente desde la app Android.
+     *
+     * @param {string} themeId Tema guardado en Firestore.
+     * @param {string} primaryColorHex Color de acento `#RRGGBB` guardado en Firestore.
+     */
+    function applyBrandAppearance(themeId, primaryColorHex) {
+      const mode = resolveThemeMode(themeId);
+      const palette = resolveAccentPalette(primaryColorHex, mode);
+      state.activeThemeMode = mode;
       state.activePrimaryColorHex = palette.accent;
-      document.body.dataset.theme = safeTheme;
+      document.body.dataset.theme = mode;
 
       const rootStyle = document.documentElement.style;
       rootStyle.setProperty("--accent", palette.accent);
       rootStyle.setProperty("--on-accent", palette.onAccent);
       rootStyle.setProperty("--accent-soft", palette.accentSoft);
-      rootStyle.setProperty("--badge-bg", palette.accentSoft);
-      rootStyle.setProperty("--badge-text", palette.accent);
+      rootStyle.setProperty("--border", palette.borderTint);
+      rootStyle.setProperty("--badge-bg", palette.accent);
+      rootStyle.setProperty("--badge-text", palette.onAccent);
 
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta) {
-        themeMeta.setAttribute("content", safeTheme === "ELEGANT" ? "#121212" : palette.accent);
+        themeMeta.setAttribute("content", mode === "DARK" ? "#121216" : palette.accent);
       }
     }
 
@@ -1762,7 +1696,6 @@
       updateZoomTransform();
     });
 
-    // Soporte táctil pinch-to-zoom y paneo
     zoomStage.addEventListener("touchstart", (e) => {
       if (e.touches.length === 2) {
         const dx = e.touches[0].clientX - e.touches[1].clientX;
@@ -1833,7 +1766,7 @@
         <div class="product-hero-wrap" id="detailHeroMedia">
           ${
             imgUri
-              ? `<img src="${escapeHtml(imgUri)}" alt="${escapeHtml(item.name)}" />
+              ? `<img src="${escapeHtml(imgUri)}" alt="${escapeHtml(item.name)}" decoding="async" />
                  <button type="button" class="product-zoom-pill" id="detailZoomBtn">🔍 Ver grande</button>`
               : `<span style="font-size: 52px; opacity: 0.65;">🍽️</span>`
           }
@@ -1935,6 +1868,59 @@
       if (e.target === productBackdrop) closeProductDetail();
     });
 
+    /* ================= Paginación Asíncrona de Platillos ================= */
+
+    /**
+     * Carga de forma asíncrona el siguiente lote de platillos (desde Firestore o datos demo)
+     * sin bloquear la interfaz y evitando duplicados.
+     */
+    async function loadNextItemsPage() {
+      if (state.isLoadingMoreItems) return;
+
+      if (state.isDemoMode) {
+        state.isLoadingMoreItems = true;
+        renderMenu();
+        await new Promise((resolve) => setTimeout(resolve, 260));
+        const nextSlice = DEMO_MENU_DATA.items.slice(state.demoCursor, state.demoCursor + ITEMS_PAGE_SIZE);
+        state.items = mergePaginatedItems(state.items, nextSlice);
+        state.demoCursor += nextSlice.length;
+        state.hasMoreItems = state.demoCursor < DEMO_MENU_DATA.items.length;
+        state.isLoadingMoreItems = false;
+        state.isLoadingInitialItems = false;
+        renderMenu();
+        return;
+      }
+
+      if (!state.db || !state.businessSlug) return;
+      state.isLoadingMoreItems = true;
+      renderMenu();
+
+      try {
+        const itemsCol = collection(state.db, "menus", state.businessSlug, "items");
+        const constraints = [orderBy("name"), limit(ITEMS_PAGE_SIZE)];
+        if (state.lastFirestoreItemDoc) {
+          constraints.push(startAfter(state.lastFirestoreItemDoc));
+        }
+
+        const snap = await getDocs(query(itemsCol, ...constraints));
+        const incoming = snap.docs.map((itemDoc) => ({
+          id: itemDoc.id,
+          ...itemDoc.data()
+        }));
+
+        state.items = mergePaginatedItems(state.items, incoming);
+        state.lastFirestoreItemDoc = snap.docs.length > 0 ? snap.docs[snap.docs.length - 1] : state.lastFirestoreItemDoc;
+        state.hasMoreItems = snap.docs.length === ITEMS_PAGE_SIZE;
+      } catch (err) {
+        console.error("Error cargando lote de platillos:", err);
+        showToast("No se pudieron cargar más platillos. Intenta de nuevo.");
+      } finally {
+        state.isLoadingMoreItems = false;
+        state.isLoadingInitialItems = false;
+        renderMenu();
+      }
+    }
+
     /* ================= Render principal del Menú ================= */
     function renderErrorState(title, message, showDemoCta = false) {
       appRoot.innerHTML = `
@@ -1967,17 +1953,7 @@
         .map((m) => getDeliveryModeLabel(m))
         .join(" • ");
 
-      const swatchesHtml = COLOR_PRESETS.map(
-        (hex) => `
-          <button
-            type="button"
-            class="color-swatch ${state.activePrimaryColorHex.toUpperCase() === hex ? "active" : ""}"
-            style="background: ${hex};"
-            data-pick-color="${hex}"
-            aria-label="Color ${hex}"
-          ></button>
-        `
-      ).join("");
+      const visibleCount = groups.reduce((acc, g) => acc + g.items.length, 0);
 
       const categoryPillsHtml = groups
         .map(
@@ -1991,30 +1967,46 @@
         )
         .join("");
 
-      const sectionsHtml =
-        groups.length === 0
-          ? `<div class="state-panel"><p style="color: var(--text-secondary);">No encontramos platillos disponibles con esa búsqueda.</p></div>`
-          : groups
-              .map(
-                (group) => `
-              <section class="category-section" id="cat-${escapeHtml(group.category.id)}">
-                <div class="category-heading">
-                  <h2>${escapeHtml(group.category.name)}</h2>
-                  <div class="category-rule"></div>
-                </div>
-                <div class="items-grid">
-                  ${group.items.map((item) => renderDishCardHtml(item, profile.currencySymbol)).join("")}
-                </div>
-              </section>
-            `
-              )
-              .join("");
+      const sectionsHtml = state.isLoadingInitialItems
+        ? `<div class="state-panel"><div class="spinner" aria-hidden="true"></div><p style="color: var(--text-secondary);">Cargando platillos...</p></div>`
+        : groups.length === 0
+        ? `<div class="state-panel"><p style="color: var(--text-secondary);">No encontramos platillos disponibles con esa búsqueda.</p></div>`
+        : groups
+            .map(
+              (group) => `
+            <section class="category-section" id="cat-${escapeHtml(group.category.id)}">
+              <div class="category-heading">
+                <h2>${escapeHtml(group.category.name)}</h2>
+                <div class="category-rule"></div>
+              </div>
+              <div class="items-grid">
+                ${group.items.map((item) => renderDishCardHtml(item, profile.currencySymbol)).join("")}
+              </div>
+            </section>
+          `
+            )
+            .join("");
+
+      const loadMoreHtml = state.hasMoreItems
+        ? `
+          <div class="load-more-wrap">
+            <button type="button" id="loadMoreBtn" class="load-more-btn" ${state.isLoadingMoreItems ? "disabled" : ""}>
+              ${
+                state.isLoadingMoreItems
+                  ? `<span class="mini-spinner" aria-hidden="true"></span><span>Cargando más platillos...</span>`
+                  : `<span>⬇️</span><span>Cargar más platillos</span>`
+              }
+            </button>
+            <span class="load-more-meta">Mostrando ${visibleCount} platillo${visibleCount === 1 ? "" : "s"} disponibles</span>
+          </div>
+        `
+        : "";
 
       appRoot.innerHTML = `
         <header class="brand-header">
           <div class="brand-card">
             <div class="brand-logo" id="brandLogoBox" title="${logoUri ? "Tocar para ampliar logo" : ""}">
-              ${logoUri ? `<img src="${escapeHtml(logoUri)}" alt="${escapeHtml(profile.name)}" />` : escapeHtml((profile.name || "M").charAt(0).toUpperCase())}
+              ${logoUri ? `<img src="${escapeHtml(logoUri)}" alt="${escapeHtml(profile.name)}" decoding="async" />` : escapeHtml((profile.name || "M").charAt(0).toUpperCase())}
             </div>
             <div class="brand-meta">
               <h1 class="brand-title">${escapeHtml(profile.name)}</h1>
@@ -2023,41 +2015,8 @@
                 <span class="modes-subtitle">${escapeHtml(modesSummary)}</span>
               </div>
             </div>
-            <button type="button" class="customize-btn" id="toggleCustomizerBtn" aria-expanded="${state.customizerOpen}">
-              <span>🎨</span><span>Colores</span>
-            </button>
           </div>
         </header>
-
-        <section id="customizerPanel" class="customizer-panel ${state.customizerOpen ? "open" : ""}" aria-label="Personalizar colores del menú">
-          <div class="customizer-row">
-            <span style="font-size: 13px; font-weight: 700;">Personalizar estilo y color</span>
-            <button type="button" class="mini-chip-btn" id="resetThemeBtn">Restaurar original</button>
-          </div>
-          <div class="swatch-row">
-            ${swatchesHtml}
-            <input
-              type="color"
-              id="customColorInput"
-              class="color-input-native"
-              value="${escapeHtml(state.activePrimaryColorHex)}"
-              aria-label="Elegir color personalizado"
-            />
-          </div>
-          <div class="swatch-row">
-            ${["CLEAN", "ELEGANT", "INFORMAL"]
-              .map(
-                (t) => `
-                <button
-                  type="button"
-                  class="mini-chip-btn ${state.activeThemeId === t ? "active" : ""}"
-                  data-pick-theme="${t}"
-                >${t === "CLEAN" ? "Limpio" : t === "ELEGANT" ? "Elegante" : "Informal"}</button>
-              `
-              )
-              .join("")}
-          </div>
-        </section>
 
         <nav class="sticky-nav" aria-label="Navegación de categorías">
           <div class="search-box">
@@ -2075,6 +2034,7 @@
         </nav>
 
         <div class="menu-content">${sectionsHtml}</div>
+        ${loadMoreHtml}
       `;
 
       // Logo zoom
@@ -2084,38 +2044,9 @@
         });
       }
 
-      // Personalizador de colores y tema
-      document.getElementById("toggleCustomizerBtn")?.addEventListener("click", () => {
-        state.customizerOpen = !state.customizerOpen;
-        document.getElementById("customizerPanel")?.classList.toggle("open", state.customizerOpen);
-      });
-
-      appRoot.querySelectorAll("[data-pick-color]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          applyTheme(state.activeThemeId, btn.dataset.pickColor);
-          saveLocalAppearancePrefs();
-          renderMenu();
-        });
-      });
-
-      document.getElementById("customColorInput")?.addEventListener("input", (e) => {
-        applyTheme(state.activeThemeId, e.target.value);
-        saveLocalAppearancePrefs();
-      });
-
-      appRoot.querySelectorAll("[data-pick-theme]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          applyTheme(btn.dataset.pickTheme, state.activePrimaryColorHex);
-          saveLocalAppearancePrefs();
-          renderMenu();
-        });
-      });
-
-      document.getElementById("resetThemeBtn")?.addEventListener("click", () => {
-        clearLocalAppearancePrefs(profile.id);
-        applyTheme(state.originalThemeId, state.originalPrimaryColorHex);
-        renderMenu();
-        showToast("Colores originales restaurados");
+      // Cargar más platillos de forma asíncrona
+      document.getElementById("loadMoreBtn")?.addEventListener("click", () => {
+        loadNextItemsPage();
       });
 
       // Búsqueda
@@ -2200,7 +2131,7 @@
           <div class="dish-media">
             ${
               imgUri
-                ? `<img src="${escapeHtml(imgUri)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+                ? `<img src="${escapeHtml(imgUri)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" />
                    <button type="button" class="zoom-hint-badge" data-zoom-item="${escapeHtml(item.id)}" aria-label="Ampliar imagen de ${escapeHtml(item.name)}">🔍</button>`
                 : `<span class="dish-media-placeholder" aria-hidden="true">🍽️</span>`
             }
@@ -2229,7 +2160,7 @@
       `;
     }
 
-    /* ================= Carrito + Limpiar + GPS ================= */
+    /* ================= Carrito + Limpiar + GPS + Calle / Entre Calles ================= */
     function updateCartQuantity(itemId, delta) {
       const item = state.items.find((entry) => entry.id === itemId && entry.isAvailable !== false);
       if (!item) return;
@@ -2260,6 +2191,61 @@
       showToast("Carrito vaciado por completo");
     }
 
+    /**
+     * Ejecuta fetch con timeout para servicios gratuitos de geocodificación inversa (OSM Nominatim y Overpass).
+     *
+     * @param {string} url URL de destino.
+     * @param {RequestInit} [options={}] Opciones de fetch.
+     * @param {number} [timeoutMs=5000] Tiempo límite en milisegundos.
+     * @returns {Promise<any>} JSON decodificado.
+     */
+    async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 5000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const response = await fetch(url, { ...options, signal: controller.signal });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return await response.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    /**
+     * Obtiene calle, número y posibles calles transversales (entre calles) de forma gratuita ($0)
+     * utilizando OpenStreetMap Nominatim + Overpass API con degradación elegante ante fallos.
+     *
+     * @param {number} latitude Latitud GPS.
+     * @param {number} longitude Longitud GPS.
+     */
+    async function reverseGeocodeAndCrossStreets(latitude, longitude) {
+      const nominatimUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(latitude)}&lon=${encodeURIComponent(longitude)}&addressdetails=1&accept-language=es`;
+      const overpassQuery = `[out:json][timeout:4];way(around:95,${latitude},${longitude})["highway"]["name"];out tags;`;
+      const overpassUrl = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(overpassQuery)}`;
+
+      const [nominatimRes, overpassRes] = await Promise.allSettled([
+        fetchJsonWithTimeout(nominatimUrl, { headers: { Accept: "application/json" } }, 5500),
+        fetchJsonWithTimeout(overpassUrl, { headers: { Accept: "application/json" } }, 5000)
+      ]);
+
+      let primaryStreet = "";
+      if (nominatimRes.status === "fulfilled" && nominatimRes.value) {
+        const parsed = parseNominatimAddress(nominatimRes.value);
+        primaryStreet = parsed.street;
+        if (parsed.formattedAddress) {
+          state.deliveryAddress = parsed.formattedAddress;
+        }
+      }
+
+      if (overpassRes.status === "fulfilled" && overpassRes.value) {
+        const crossStreets = extractCrossStreetsFromOverpass(overpassRes.value, primaryStreet);
+        const betweenText = formatBetweenStreets(crossStreets);
+        if (betweenText) {
+          state.betweenStreets = betweenText;
+        }
+      }
+    }
+
     function requestUserGpsLocation() {
       if (!("geolocation" in navigator)) {
         state.gpsStatusMessage = "Tu navegador no soporta geolocalización. Ingresa tu dirección manualmente.";
@@ -2268,18 +2254,29 @@
       }
 
       state.isRequestingGps = true;
-      state.gpsStatusMessage = "Obteniendo tu ubicación GPS...";
+      state.gpsStatusMessage = "Obteniendo coordenadas GPS...";
       renderCartSheet();
 
       navigator.geolocation.getCurrentPosition(
-        (position) => {
+        async (position) => {
           const { latitude, longitude } = position.coords;
           state.gpsLocationUrl = buildGoogleMapsLocationUrl(latitude, longitude);
           state.gpsCoordsLabel = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
-          state.isRequestingGps = false;
-          state.gpsStatusMessage = "";
+          state.gpsStatusMessage = "Identificando calle, número y entre calles...";
           renderCartSheet();
-          showToast("Ubicación GPS agregada al pedido");
+
+          try {
+            await reverseGeocodeAndCrossStreets(latitude, longitude);
+            state.gpsStatusMessage = state.deliveryAddress
+              ? "Dirección detectada automáticamente (puedes ajustarla si hace falta)."
+              : "Mapa listo. Puedes completar tu calle y número abajo.";
+          } catch (_) {
+            state.gpsStatusMessage = "Mapa listo. Puedes completar tu calle y número abajo.";
+          } finally {
+            state.isRequestingGps = false;
+            renderCartSheet();
+            showToast("Ubicación GPS y dirección agregadas");
+          }
         },
         (err) => {
           state.isRequestingGps = false;
@@ -2394,7 +2391,7 @@
             <span class="mode-section-label" style="margin-bottom: 0;">📍 Ubicación para envío a domicilio</span>
             <button type="button" class="gps-btn" id="requestGpsBtn" ${state.isRequestingGps ? "disabled" : ""}>
               <span>${state.isRequestingGps ? "⏳" : "📍"}</span>
-              <span>${state.isRequestingGps ? "Obteniendo ubicación..." : state.gpsLocationUrl ? "Actualizar mi ubicación GPS" : "Usar mi ubicación actual (GPS)"}</span>
+              <span>${state.isRequestingGps ? "Obteniendo calle y ubicación..." : state.gpsLocationUrl ? "Actualizar ubicación GPS" : "Usar mi ubicación actual (GPS)"}</span>
             </button>
             ${
               state.gpsLocationUrl
@@ -2409,13 +2406,23 @@
                 ? `<p style="font-size: 12px; color: var(--text-secondary);">${escapeHtml(state.gpsStatusMessage)}</p>`
                 : ""
             }
+            <label class="mode-section-label" for="sheetAddressInput" style="margin-bottom: 0; font-size: 12px;">Calle, número y colonia</label>
             <input
               id="sheetAddressInput"
               class="field-input"
               type="text"
-              placeholder="Calle, número exterior/interior y referencias"
+              placeholder="Ej. Av. Juárez #245, Col. Centro"
               value="${escapeHtml(state.deliveryAddress)}"
               maxlength="180"
+            />
+            <label class="mode-section-label" for="sheetBetweenStreetsInput" style="margin-bottom: 0; font-size: 12px;">Entre calles / referencia (opcional)</label>
+            <input
+              id="sheetBetweenStreetsInput"
+              class="field-input"
+              type="text"
+              placeholder="Ej. Entre Calle Hidalgo y Calle Morelos"
+              value="${escapeHtml(state.betweenStreets)}"
+              maxlength="140"
             />
           </div>
         `
@@ -2474,6 +2481,7 @@
       document.getElementById("clearGpsBtn")?.addEventListener("click", () => {
         state.gpsLocationUrl = "";
         state.gpsCoordsLabel = "";
+        state.gpsStatusMessage = "";
         renderCartSheet();
       });
 
@@ -2482,6 +2490,9 @@
       });
       document.getElementById("sheetAddressInput")?.addEventListener("input", (e) => {
         state.deliveryAddress = e.target.value;
+      });
+      document.getElementById("sheetBetweenStreetsInput")?.addEventListener("input", (e) => {
+        state.betweenStreets = e.target.value;
       });
       document.getElementById("sheetGeneralNote")?.addEventListener("input", (e) => {
         state.generalNote = e.target.value;
@@ -2528,6 +2539,7 @@
         deliveryMode: state.selectedDeliveryMode,
         tableNumber: state.tableNumber,
         deliveryAddress: state.deliveryAddress,
+        betweenStreets: state.betweenStreets,
         locationUrl: state.gpsLocationUrl,
         generalNote: state.generalNote
       });
@@ -2535,31 +2547,12 @@
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     });
 
-    async function loadMenuFromFirestore(businessSlug) {
-      const app = initializeApp(FIREBASE_CONFIG);
-      const db = getFirestore(app);
-
-      const menuRef = doc(db, "menus", businessSlug);
-      const menuSnap = await getDoc(menuRef);
-      if (!menuSnap.exists()) return null;
-
-      const itemsSnap = await getDocs(collection(db, "menus", businessSlug, "items"));
-      const items = itemsSnap.docs.map((itemDoc) => ({
-        id: itemDoc.id,
-        ...itemDoc.data()
-      }));
-
-      return {
-        profile: { id: menuSnap.id, ...menuSnap.data() },
-        items
-      };
-    }
-
-    function hydrateLoadedMenu(profile, items, queryParams) {
+    function hydrateProfileHeader(profile, queryParams) {
       state.profile = profile;
-      state.items = items;
-      state.originalThemeId = profile.themeId || "CLEAN";
-      state.originalPrimaryColorHex = profile.primaryColorHex || "#1B5E20";
+      state.items = [];
+      state.lastFirestoreItemDoc = null;
+      state.demoCursor = 0;
+      state.isLoadingInitialItems = true;
 
       const detected = detectInitialDeliveryMode({
         tableNumber: queryParams.tableNumber,
@@ -2569,10 +2562,8 @@
       state.selectedDeliveryMode = detected.mode;
       state.autoDetectedModeReason = detected.reason;
 
-      const savedPrefs = loadLocalAppearancePrefs(profile.id);
-      const resolvedTheme = queryParams.themeOverride || savedPrefs?.themeId || state.originalThemeId;
-      const resolvedColor = savedPrefs?.primaryColorHex || state.originalPrimaryColorHex;
-      applyTheme(resolvedTheme, resolvedColor);
+      // Tema (Claro/Oscuro) y color de acento provienen únicamente de la app Android (Firestore).
+      applyBrandAppearance(profile.themeId, profile.primaryColorHex);
       renderMenu();
     }
 
@@ -2581,12 +2572,10 @@
       state.tableNumber = queryParams.tableNumber;
 
       if (queryParams.isDemo || (!queryParams.businessId && !isFirebaseConfigured())) {
+        state.isDemoMode = true;
         demoBanner.style.display = "flex";
-        hydrateLoadedMenu(
-          structuredClone(DEMO_MENU_DATA.profile),
-          structuredClone(DEMO_MENU_DATA.items),
-          queryParams
-        );
+        hydrateProfileHeader(structuredClone(DEMO_MENU_DATA.profile), queryParams);
+        await loadNextItemsPage();
         return;
       }
 
@@ -2609,8 +2598,12 @@
       }
 
       try {
-        const loaded = await loadMenuFromFirestore(queryParams.businessId);
-        if (!loaded) {
+        const app = initializeApp(FIREBASE_CONFIG);
+        state.db = getFirestore(app);
+        state.businessSlug = queryParams.businessId;
+
+        const menuSnap = await getDoc(doc(state.db, "menus", state.businessSlug));
+        if (!menuSnap.exists()) {
           renderErrorState(
             "Carta no encontrada",
             `No encontramos una carta publicada para "${queryParams.businessId}". Verifica que haya sido publicada desde la app MenúYa.`,
@@ -2618,7 +2611,11 @@
           );
           return;
         }
-        hydrateLoadedMenu(loaded.profile, loaded.items, queryParams);
+
+        const profile = { id: menuSnap.id, ...menuSnap.data() };
+        hydrateProfileHeader(profile, queryParams);
+        // Cargamos el primer lote de platillos de forma asíncrona (con botón "Cargar más" si hay más páginas).
+        await loadNextItemsPage();
       } catch (error) {
         console.error("Error cargando carta desde Firestore:", error);
         renderErrorState(

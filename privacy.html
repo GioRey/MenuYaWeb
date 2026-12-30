@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — MenúYa: Crea tu Carta QR</title>
+  <style>
+    :root {
+      --bg: #fff8f2;
+      --surface: #ffffff;
+      --text: #1f1612;
+      --muted: #5c4b42;
+      --accent: #d84315;
+      --border: rgba(216, 67, 21, 0.2);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(31, 22, 18, 0.06);
+    }
+    h1 { color: var(--accent); font-size: 26px; margin-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+    h2 { font-size: 18px; margin: 22px 0 8px; color: var(--text); }
+    p, li { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    a { color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Política de Privacidad</h1>
+    <p class="meta"><strong>MenúYa: Crea tu Carta QR</strong> (<code>com.giorey.menuya.qr</code>) • Última actualización: 2026</p>
+
+    <h2>1. Información que gestiona la aplicación</h2>
+    <p>MenúYa está diseñada para que restaurantes y comercios creen su carta digital QR desde Android:</p>
+    <ul>
+      <li><strong>Datos comerciales públicos:</strong> nombre del negocio, logotipo, dirección física opcional, enlace de mapa opcional, número de WhatsApp para pedidos, categorías, platillos, precios, etiquetas, ingredientes y fotografías. Se guardan localmente y solo se publican en Google Cloud Firestore cuando el comerciante pulsa <em>Publicar / Actualizar carta</em>.</li>
+      <li><strong>Ubicación (opcional):</strong> si el comerciante pulsa <em>Usar mi GPS</em> para llenar la dirección del negocio, se accede a la ubicación únicamente en primer plano y bajo permiso explícito. Nunca se rastrea en segundo plano.</li>
+      <li><strong>Autenticación y publicidad:</strong> usamos Firebase Authentication (sesión anónima) para proteger la autoría del menú y <strong>Google Mobile Ads (AdMob)</strong> únicamente dentro de la aplicación Android (el visor web para comensales está 100% libre de anuncios). AdMob puede emplear el ID de publicidad del dispositivo (Advertising ID) conforme a la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>.</li>
+    </ul>
+
+    <h2>2. Finalidad del tratamiento</h2>
+    <ul>
+      <li>Publicar y mostrar la carta digital pública escaneable mediante código QR.</li>
+      <li>Generar flyers imprimibles en PNG/PDF y enlaces de pedido directo por WhatsApp.</li>
+      <li>Sostener el acceso gratuito de la aplicación mediante anuncios regulados de Google AdMob.</li>
+    </ul>
+
+    <h2>3. Visor web y ubicación del cliente final</h2>
+    <p>En el visor web, si un cliente solicita usar su ubicación GPS para un envío a domicilio, las coordenadas se utilizan en su navegador para sugerir calle y referencias (vía OpenStreetMap) y adjuntar el enlace de Google Maps directamente al mensaje de WhatsApp que el propio cliente envía al comercio. MenúYa no almacena las ubicaciones de los clientes finales.</p>
+
+    <h2>4. Control y eliminación de datos</h2>
+    <p>Puedes modificar o eliminar el contenido de tu carta en cualquier momento desde la app. También puedes limitar o restablecer el ID de publicidad en los ajustes de Android (<em>Ajustes → Google → Anuncios</em>).</p>
+    <p>Para solicitar la eliminación definitiva de una carta publicada en la nube, contáctanos indicando el slug (<code>?id=...</code>) de tu negocio en: <strong>soporte.menuya@gmail.com</strong>.</p>
+
+    <h2>5. Menores de edad</h2>
+    <p>MenúYa está dirigida a negocios y usuarios mayores de 18 años. No recopilamos intencionadamente información personal de menores de 13 años.</p>
+  </main>
+</body>
+</html>

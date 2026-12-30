@@ -27,6 +27,7 @@ function loadViewerLogic() {
       resolveThemeMode,
       detectInitialDeliveryMode,
       buildGoogleMapsLocationUrl,
+      resolveBusinessNavigationUrl,
       parseNominatimAddress,
       extractCrossStreetsFromOverpass,
       formatBetweenStreets,
@@ -57,6 +58,7 @@ test("index.html usa Firebase v10 con paginación, sin selector de colores para 
   assert.match(indexHtml, /id="zoomBackdrop"/);
   assert.match(indexHtml, /id="productBackdrop"/);
   assert.match(indexHtml, /id="clearCartBtn"/);
+  assert.match(indexHtml, /id="businessLocationLink"/);
   assert.match(indexHtml, /nominatim\.openstreetmap\.org\/reverse/);
   assert.match(indexHtml, /overpass-api\.de\/api\/interpreter/);
 });
@@ -171,4 +173,20 @@ test("escapeHtml neutraliza XSS y resolveAccentPalette protege contraste en modo
   assert.equal(viewer.escapeHtml(`<script>alert(1)</script>`), "&lt;script&gt;alert(1)&lt;/script&gt;");
   assert.equal(viewer.resolveAccentPalette("#121212", "DARK").accent, "#FF7043");
   assert.equal(viewer.resolveAccentPalette("#26A69A", "DARK").accent, "#26A69A");
+});
+
+test("resolveBusinessNavigationUrl resuelve enlace directo, fallback por dirección y bloquea XSS", () => {
+  assert.equal(
+    viewer.resolveBusinessNavigationUrl("Av. Juárez #245", "https://maps.google.com/?q=19.43,-99.13"),
+    "https://maps.google.com/?q=19.43,-99.13"
+  );
+  assert.equal(
+    viewer.resolveBusinessNavigationUrl("Av. Juárez #245, Centro", ""),
+    "https://www.google.com/maps/search/?api=1&query=Av.%20Ju%C3%A1rez%20%23245%2C%20Centro"
+  );
+  assert.equal(
+    viewer.resolveBusinessNavigationUrl("", "javascript:alert(1)"),
+    ""
+  );
+  assert.equal(viewer.resolveBusinessNavigationUrl("", ""), "");
 });

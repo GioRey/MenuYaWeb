@@ -4,7 +4,10 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 
+import { LANDING_CONFIG, buildLandingHtml } from "../landing.js";
+
 const INDEX_HTML_PATH = path.resolve(import.meta.dirname, "..", "index.html");
+const WEB_ROOT = path.resolve(import.meta.dirname, "..");
 const indexHtml = fs.readFileSync(INDEX_HTML_PATH, "utf8");
 
 /**
@@ -189,4 +192,24 @@ test("resolveBusinessNavigationUrl resuelve enlace directo, fallback por direcci
     ""
   );
   assert.equal(viewer.resolveBusinessNavigationUrl("", ""), "");
+});
+
+test("landing.js genera la Landing Page single-page con enlaces válidos, 5 capturas existentes y sin anuncios", () => {
+  const html = buildLandingHtml(LANDING_CONFIG);
+  assert.match(html, /https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.giorey\.menuya\.qr/);
+  assert.match(html, /\?demo=1&amp;mesa=4/);
+  assert.match(html, /\.\/privacy\.html/);
+  assert.match(html, /mailto:g1iorey87@gmail\.com/);
+  assert.doesNotMatch(html, /googlesyndication|adsbygoogle|pagead2|admob/i);
+  assert.equal(LANDING_CONFIG.screenshots.length, 5);
+
+  const assetPaths = [
+    LANDING_CONFIG.appIcon,
+    LANDING_CONFIG.featureGraphic,
+    ...LANDING_CONFIG.screenshots.map((s) => s.src)
+  ];
+  for (const relPath of assetPaths) {
+    const absPath = path.resolve(WEB_ROOT, relPath);
+    assert.ok(fs.existsSync(absPath), `El asset de la landing debe existir: ${relPath}`);
+  }
 });

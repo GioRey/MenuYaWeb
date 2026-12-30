@@ -4,12 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#D84315" />
-  <meta name="description" content="Carta digital interactiva creada con MenúYa: Crea tu Carta QR. Sin anuncios y con pedidos directos por WhatsApp." />
-  <title>MenúYa — Carta Digital</title>
+  <meta name="description" content="Crea tu carta digital QR gratis desde Android y recibe pedidos ordenados por WhatsApp. Visor web 100% libre de anuncios." />
+  <meta property="og:title" content="MenúYa: Crea tu Carta QR" />
+  <meta property="og:description" content="Crea tu menú digital QR en minutos, imprime códigos por mesa y recibe pedidos directos por WhatsApp." />
+  <meta property="og:image" content="https://giorey.github.io/MenuYaWeb/assets/feature_graphic.webp" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/webp" href="./assets/app_icon.webp" />
+  <title>MenúYa: Crea tu Carta QR — Menú Digital y Pedidos por WhatsApp</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./landing.css" />
 
   <style>
     /* =========================================================================
@@ -2699,7 +2705,8 @@
       const queryParams = parseMenuQueryParams(window.location.search);
       state.tableNumber = queryParams.tableNumber;
 
-      if (queryParams.isDemo || (!queryParams.businessId && !isFirebaseConfigured())) {
+      if (queryParams.isDemo) {
+        document.body.dataset.view = "menu";
         state.isDemoMode = true;
         demoBanner.style.display = "flex";
         hydrateProfileHeader(structuredClone(DEMO_MENU_DATA.profile), queryParams);
@@ -2708,13 +2715,22 @@
       }
 
       if (!queryParams.businessId) {
-        renderErrorState(
-          "Escanea el código QR del restaurante",
-          "Abre este visor utilizando el enlace ?id=tu-negocio generado desde la app MenúYa.",
-          true
-        );
+        document.body.dataset.view = "landing";
+        try {
+          const { renderLandingPage } = await import("./landing.js");
+          renderLandingPage(appRoot, { onOpenImageZoom: openImageZoom });
+        } catch (err) {
+          console.error("Error cargando landing page:", err);
+          renderErrorState(
+            "MenúYa: Crea tu Carta QR",
+            "Abre este visor utilizando el enlace ?id=tu-negocio generado desde la app MenúYa.",
+            true
+          );
+        }
         return;
       }
+
+      document.body.dataset.view = "menu";
 
       if (!isFirebaseConfigured()) {
         renderErrorState(

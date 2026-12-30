@@ -31,6 +31,7 @@ https://giorey.github.io/MenuYaWeb/?demo=1&mesa=4
 - **Autodetección de modalidad:** Detecta automáticamente si es **En mesa** (al leer `&mesa=`), **En sucursal** o **A domicilio**.
 - **Dirección automática por GPS (calle, número y entre calles):** En envíos a domicilio obtiene coordenadas GPS, consulta de forma gratuita OpenStreetMap Nominatim + Overpass API para sugerir **calle, número, colonia y entre qué calles se encuentra**, y adjunta el enlace directo de **Google Maps** al pedido por WhatsApp.
 - **Cero costos ($0) y cero anuncios:** HTML5 + CSS3 + JS Vanilla + Firebase JS SDK v10 por CDN.
+- **Publicación Google Play / AdMob:** Incluye `privacy.html` (`https://giorey.github.io/MenuYaWeb/privacy.html`) para la Política de Privacidad obligatoria en Google Play Console y `app-ads.txt` (`https://giorey.github.io/MenuYaWeb/app-ads.txt`) listo para configurar tu Publisher ID de AdMob.
 
 ## Pruebas automatizadas
 
